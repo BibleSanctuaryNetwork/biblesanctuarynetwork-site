@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bible Sanctuary Network</title>
-<meta name="description" content="Free Bible study tools from Bible Sanctuary Network. Coming soon. Nothing to pay, ever.">
+<meta name="description" content="Free Bible study tools from Bible Sanctuary Network. Open your free Bible Notebook. Nothing to pay, ever.">
 <link rel="icon" href="profile.jpg">
 <style>
-  :root { --navy:#0a0e26; --blue:#3894de; --beige:#e6cc8c; --pale:#a0c8f0; }
+  :root { --navy:#0a0e26; --blue:#3894de; --beige:#e6cc8c; --pale:#a0c8f0; --yellow:#ffe600; }
   * { box-sizing:border-box; margin:0; }
   body { background:var(--navy); color:#fff; font-family:Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
          min-height:100vh; display:flex; flex-direction:column; align-items:center; }
@@ -17,11 +17,22 @@
           background:var(--navy); box-shadow:0 6px 24px rgba(0,0,0,.6); }
   h1 { font-size:2.6rem; font-weight:normal; color:var(--beige); margin:18px 0 6px; }
   .line { width:220px; height:2px; margin:0 auto 22px; background:linear-gradient(90deg,transparent,var(--beige),transparent); }
-  .pill { display:inline-block; background:#141a40; border:2px solid var(--blue); border-radius:999px;
-          padding:10px 28px; font-size:1.5rem; color:#fff; margin-bottom:26px; }
+  .langs { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:22px; }
+  .langs button { font:inherit; font-size:1.15rem; font-weight:bold; color:#fff; background:var(--navy); cursor:pointer;
+                  border:2px solid var(--yellow); border-radius:999px; padding:8px 20px; min-width:112px; }
+  .langs button[aria-pressed="true"] { background:var(--yellow); color:#000; }
+  .go { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; border:3px solid var(--yellow);
+        border-radius:999px; padding:18px 40px; font-size:1.7rem; font-weight:bold; box-shadow:0 6px 24px rgba(0,0,0,.5);
+        margin-bottom:12px; }
+  .go:hover, .go:focus { background:#4aa6ee; }
+  .sub { font-size:1.1rem; color:var(--pale); margin-bottom:28px; }
   p { font-size:1.3rem; line-height:1.6; color:var(--pale); margin-bottom:14px; font-style:italic; }
   .free { color:var(--beige); font-style:normal; font-weight:bold; }
-  footer { margin-top:auto; padding:18px; color:#7f8db3; font-size:1rem; }
+  footer { margin-top:auto; padding:18px; color:#7f8db3; font-size:1rem; text-align:center; }
+  /* Phone: the banner is short, so a smaller logo sits on its bottom edge and never covers the banner words (28 Nov). */
+  @media (max-width:480px) { .logo { width:72px; height:72px; margin-top:-26px; border-width:3px; }
+                             h1 { font-size:2rem; } .go { font-size:1.35rem; padding:16px 26px; }
+                             .langs button { min-width:0; padding:8px 14px; font-size:1.05rem; } }
 </style>
 </head>
 <body>
@@ -30,10 +41,54 @@
     <img class="logo" src="profile.jpg" alt="">
     <h1>Bible Sanctuary Network</h1>
     <div class="line"></div>
-    <div class="pill">Free Bible study tools: coming soon</div>
-    <p>A quiet place to read the King James Bible, study each chapter and pray.</p>
-    <p class="free">Free, nothing to pay, ever.</p>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="en" lang="en">English</button>
+      <button type="button" data-l="fr" lang="fr">Français</button>
+      <button type="button" data-l="es" lang="es">Español</button>
+    </div>
+    <a class="go" id="go" href="https://bsn-notebook.pages.dev/">Open your free Bible Notebook</a>
+    <div class="sub" id="sub">Your notes stay on your device. No account, no sign-in.</div>
+    <p id="p1">A quiet place to read the King James Bible, study each chapter and pray.</p>
+    <p class="free" id="p2">Free, nothing to pay, ever.</p>
   </main>
-  <footer>Scripture: King James Version (public domain)</footer>
+  <footer id="ft">Scripture: King James Version (public domain)</footer>
+<script>
+(function () {
+  var NB = 'https://bsn-notebook.pages.dev/', W = {
+    en: ['Open your free Bible Notebook', 'Your notes stay on your device. No account, no sign-in.',
+         'A quiet place to read the King James Bible, study each chapter and pray.', 'Free, nothing to pay, ever.',
+         'Scripture: King James Version (public domain)'],
+    fr: ['Ouvrir votre carnet biblique gratuit', 'Vos notes restent sur votre appareil. Pas de compte, pas de connexion.',
+         'Un lieu paisible pour lire la Bible, étudier chaque chapitre et prier.', 'Gratuit, rien à payer, jamais.',
+         'Écritures : Louis Segond 1910 et King James Version (domaine public)'],
+    es: ['Abrir tu cuaderno bíblico gratis', 'Tus notas se quedan en tu dispositivo. Sin cuenta, sin iniciar sesión.',
+         'Un lugar tranquilo para leer la Biblia, estudiar cada capítulo y orar.', 'Gratis, nada que pagar, nunca.',
+         'Escrituras: Reina-Valera 1909 y King James Version (dominio público)']
+  };
+  // Language: ?lang= in the address, then the visitor's own pick, then the browser language.
+  var picked = new URLSearchParams(location.search).get('lang');
+  if (!W[picked]) { try { picked = localStorage.getItem('bsn-front-lang'); } catch (e) { picked = null; } }
+  if (!W[picked]) picked = null;
+  function show(L, chosen) {
+    var w = W[L];
+    document.documentElement.lang = L;
+    ['go', 'sub', 'p1', 'p2', 'ft'].forEach(function (id, i) { document.getElementById(id).textContent = w[i]; });
+    // A chosen language goes along to the Notebook (?lang=), so it opens in the same language.
+    document.getElementById('go').href = chosen ? NB + '?lang=' + L : NB;
+    [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-l') === L ? 'true' : 'false');
+    });
+  }
+  var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  show(picked || (W[nav] ? nav : 'en'), !!picked);
+  [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
+    b.addEventListener('click', function () {
+      var L = b.getAttribute('data-l');
+      try { localStorage.setItem('bsn-front-lang', L); } catch (e) {}
+      show(L, true);
+    });
+  });
+})();
+</script>
 </body>
 </html>
