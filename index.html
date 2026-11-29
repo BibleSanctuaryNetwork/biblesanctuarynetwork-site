@@ -4,36 +4,260 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bible Sanctuary Network</title>
-<meta name="description" content="Free Bible study tools from Bible Sanctuary Network. Coming soon. Nothing to pay, ever.">
+<meta name="description" content="Free Bible Notebook from Bible Sanctuary Network, in English, French and Spanish. Nothing to pay, ever.">
 <link rel="icon" href="profile.jpg">
 <style>
-  :root { --navy:#0a0e26; --blue:#3894de; --beige:#e6cc8c; --pale:#a0c8f0; }
+  :root { --navy:#0a0e26; --panel:#111735; --blue:#3894de; --beige:#e6cc8c; --pale:#a0c8f0; --yellow:#ffe600; --teal:#2dd4bf; }
   * { box-sizing:border-box; margin:0; }
-  body { background:var(--navy); color:#fff; font-family:Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-         min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  body { background:var(--navy); color:#fff; font-family:Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; }
+  a { color:inherit; }
   .banner { width:100%; max-height:300px; object-fit:cover; display:block; border-bottom:3px solid var(--blue); }
-  main { max-width:760px; padding:40px 16px 56px; text-align:center; }
-  .logo { width:120px; height:120px; border-radius:50%; border:4px solid var(--blue); margin-top:-100px;
-          background:var(--navy); box-shadow:0 6px 24px rgba(0,0,0,.6); }
-  h1 { font-size:2.6rem; font-weight:normal; color:var(--beige); margin:18px 0 6px; }
-  .line { width:220px; height:2px; margin:0 auto 22px; background:linear-gradient(90deg,transparent,var(--beige),transparent); }
-  .pill { display:inline-block; background:#141a40; border:2px solid var(--blue); border-radius:999px;
-          padding:10px 28px; font-size:1.5rem; color:#fff; margin-bottom:26px; }
-  p { font-size:1.3rem; line-height:1.6; color:var(--pale); margin-bottom:14px; font-style:italic; }
-  .free { color:var(--beige); font-style:normal; font-weight:bold; }
-  footer { margin-top:auto; padding:18px; color:#7f8db3; font-size:1rem; }
+  /* Top row right under the banner: logo + name on the left, small language pills on the right. */
+  .top { max-width:1100px; margin:0 auto; padding:6px 16px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .logo { width:64px; height:64px; border-radius:50%; border:3px solid var(--blue); flex:0 0 auto;
+          background:var(--navy); box-shadow:0 4px 16px rgba(0,0,0,.6); }
+  h1 { font-size:2rem; font-weight:normal; color:var(--beige); margin:0; }
+  .line { width:220px; height:2px; margin:0 auto 20px; background:linear-gradient(90deg,transparent,var(--beige),transparent); }
+  .langs { display:flex; gap:8px; flex-wrap:wrap; }
+  .langs button { font:inherit; font-size:.95rem; font-weight:bold; color:#fff; background:var(--navy); cursor:pointer;
+                  border:2px solid var(--yellow); border-radius:999px; padding:4px 14px; }
+  .langs button[aria-pressed="true"] { background:var(--yellow); color:#000; }
+  main { max-width:1100px; margin:0 auto; padding:12px 16px 20px; }
+
+  /* 1 Notebook */
+  .nb { display:grid; grid-template-columns:minmax(0,400px) 1fr; gap:34px; align-items:center; padding:26px; border-radius:22px;
+        background:linear-gradient(145deg, rgba(45,212,191,.13), var(--panel) 60%); border:2px solid var(--teal);
+        box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .nb .shot { width:100%; aspect-ratio:1; border-radius:14px; display:block; object-fit:cover; border:1px solid rgba(255,255,255,.12); background:#101114; }
+  .kicker { color:var(--beige); font-size:1rem; letter-spacing:.12em; text-transform:uppercase; font-weight:bold; }
+  .nb h2 { font-size:2.4rem; color:var(--teal); font-weight:bold; margin:4px 0 10px; }
+  .nb p { font-size:1.2rem; line-height:1.55; color:#e9eef8; margin-bottom:12px; }
+  .nb ul { list-style:none; padding:0; margin:0 0 22px; }
+  .nb li { font-size:1.12rem; line-height:1.5; color:var(--pale); padding-left:30px; position:relative; margin-bottom:6px; }
+  .nb li::before { content:"\2713"; position:absolute; left:4px; color:var(--teal); font-weight:bold; }
+  .nb li.free { color:var(--beige); font-weight:bold; }
+  .go { display:inline-block; background:var(--yellow); color:#000; text-decoration:none; border-radius:999px; padding:16px 34px;
+        font-size:1.5rem; font-weight:bold; box-shadow:0 6px 24px rgba(255,230,0,.25); }
+  .go:hover, .go:focus-visible { background:#fff27a; }
+
+  /* Mission + main goal (top) */
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+  .box { padding:14px 18px; border-radius:16px; text-align:center; }
+  .mission { border:2px solid #d4af37; background:linear-gradient(180deg,#1a1710,#0d1020); }
+  .box h2 { font-size:1.4rem; color:var(--beige); font-weight:normal; margin-bottom:6px; }
+  .box p { font-size:1rem; line-height:1.45; color:#eef1f7; margin:0 auto 8px; }
+  .box p:last-child { margin-bottom:0; }
+  .box p.strong { font-weight:bold; color:#fff; }
+  .verse { font-style:italic; color:var(--beige) !important; }
+  .btn2 { display:inline-block; border:2px solid var(--yellow); color:var(--yellow); text-decoration:none; font-weight:bold;
+          font-size:1rem; padding:5px 16px; border-radius:999px; }
+  .btn2:hover, .btn2:focus-visible { background:rgba(255,230,0,.12); }
+
+  /* 4 YouTube */
+  .yt { margin-top:40px; text-align:center; }
+  .yt > h2 { font-size:2.1rem; font-weight:normal; color:var(--beige); }
+  .yt .line { margin:8px auto 22px; }
+  .grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; text-align:left; }
+  .card { display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--panel); border:1px solid rgba(56,148,222,.55); }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+  .card .tx { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
+  .card h3 { font-size:1.25rem; color:#fff; margin-bottom:6px; }
+  .card p { font-size:1.02rem; line-height:1.5; color:var(--pale); margin-bottom:12px; }
+  .card .links { margin-top:auto; display:flex; flex-direction:column; gap:6px; }
+  .card a { color:var(--yellow); font-weight:bold; text-decoration:none; font-size:1.05rem; }
+  .card a:hover, .card a:focus-visible { text-decoration:underline; }
+  .freenote { color:var(--pale); font-size:.95rem; }
+
+  footer { margin-top:40px; padding:22px 16px 34px; text-align:center; border-top:1px solid rgba(160,200,240,.18); color:#a7b3d3; font-size:1rem; line-height:1.7; }
+  footer a { color:var(--yellow); font-weight:bold; text-decoration:none; }
+
+  @media (max-width:860px) { .nb { grid-template-columns:1fr; } .nb .shot { max-width:420px; margin:0 auto; } .two { grid-template-columns:1fr; }
+                             .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* Phone: the banner is short, so a smaller logo sits on its bottom edge and never covers the banner words. */
+  @media (max-width:560px) { .brand { gap:10px; } .logo { width:48px; height:48px; } .top { justify-content:center; }
+                             h1 { font-size:1.45rem; } .nb { padding:18px; } .nb h2 { font-size:2rem; }
+                             .go { font-size:1.25rem; padding:14px 22px; display:block; text-align:center; }
+                             .grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
   <img class="banner" src="banner.jpg" alt="Bible Sanctuary Network">
+  <div class="top">
+    <div class="brand">
+      <img class="logo" src="profile.jpg" alt="">
+      <h1>Bible Sanctuary Network</h1>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="en" lang="en">English</button>
+      <button type="button" data-l="fr" lang="fr">Français</button>
+      <button type="button" data-l="es" lang="es">Español</button>
+    </div>
+  </div>
+
   <main>
-    <img class="logo" src="profile.jpg" alt="">
-    <h1>Bible Sanctuary Network</h1>
-    <div class="line"></div>
-    <div class="pill">Free Bible study tools: coming soon</div>
-    <p>A quiet place to read the King James Bible, study each chapter and pray.</p>
-    <p class="free">Free, nothing to pay, ever.</p>
+    <div class="two">
+      <section class="box mission" aria-labelledby="misH">
+        <h2 id="misH" data-t="misH">Our mission</h2>
+        <p data-t="misP">To bring everyone into God&rsquo;s Word with one free, multi-tool app for your own use: Bible reading, notes, studies, prayers and videos, in English, French and Spanish. Alive, growing every day, and built together with you.</p>
+        <p class="verse" data-t="verse">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo; &mdash; Psalm 119:105</p>
+      </section>
+      <section class="box mission goal" aria-labelledby="goalH">
+        <h2 id="goalH" data-t="goalH">Our main goal for you</h2>
+        <p data-t="goalP">Every person matters to God. Tell us what would help your own walk with Him: Michael, our BSN helper, answers you and brings your wish to our team. What most people ask for, we build next.</p>
+        <p class="strong" data-t="goalFree">Free: never a cost, a sign&#8209;up or a fee.</p>
+        <p><a class="btn2" id="ask" href="https://bsn-notebook.pages.dev/ask-michael" data-t="askB">Tell us what you need: ask Michael &#9654;</a></p>
+      </section>
+    </div>
+    <section class="nb" aria-labelledby="nbH">
+      <video class="shot" src="notebook-preview.mp4" poster="notebook-preview.jpg" muted autoplay loop playsinline data-no-big aria-hidden="true"></video>
+      <div>
+        <div class="kicker" data-t="nbK">Free for everyone</div>
+        <h2 id="nbH" data-t="nbH">BSN Notebook</h2>
+        <p data-t="nbP">Your own Bible notebook, page by page. Pick any chapter, then write, highlight, save, print and back up your notes.</p>
+        <ul>
+          <li data-t="nb1">The whole Bible: King James, Louis Segond 1910 and Reina-Valera 1909</li>
+          <li data-t="nb2">Your notes stay on your device. No account, no sign-in.</li>
+          <li class="free" data-t="nb3">Free, nothing to pay, ever.</li>
+        </ul>
+        <a class="go" id="go" href="https://bsn-notebook.pages.dev/" data-t="go">Open your free Bible Notebook</a>
+      </div>
+    </section>
+
+    <section class="yt" aria-labelledby="ytH">
+      <h2 id="ytH" data-t="ytH">On our YouTube channel</h2>
+      <div class="line"></div>
+      <ul class="grid">
+        <li class="card"><img src="yt-kjv.jpg" alt=""><div class="tx">
+          <h3 data-t="kjvH">KJV narrated Bible</h3>
+          <p data-t="kjvP">The whole King James Bible on video. A yellow highlight follows the words. New chapters daily.</p>
+          <div class="links"><a href="https://www.youtube.com/playlist?list=PLaXnflIeNWlQ" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
+        <li class="card"><img src="yt-study.jpg" alt=""><div class="tx">
+          <h3 data-t="stH">Bible study</h3>
+          <p data-t="stP">A study video for each chapter, with a free study guide: key words, questions and a prayer.</p>
+          <div class="links"><a href="https://youtu.be/TBzFqEndaJ0" target="_blank" rel="noopener" data-t="stA">Watch the Genesis 1 study &#9654;</a>
+          <a href="https://bsn-notebook.pages.dev/guides/Genesis%201%20study%20guide.pdf" target="_blank" rel="noopener" data-t="stPdf">Free Genesis 1 study guide (PDF) &#9654;</a></div></div></li>
+        <li class="card"><img src="yt-prayer.jpg" alt=""><div class="tx">
+          <h3 data-t="prH">Daily prayer</h3>
+          <p data-t="prP">A 2-minute prayer video every day, starting 1 January 2027.</p>
+          <div class="links"><a href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" data-t="prA">Subscribe to see it first &#9654;</a>
+          <span class="freenote" data-t="freeN">(free, nothing to pay, ever)</span></div></div></li>
+        <li class="card"><img src="yt-worship.jpg" alt=""><div class="tx">
+          <h3 data-t="muH">Instrumental Worship Music</h3>
+          <p data-t="muP">Hours of calm worship music, with no words, over lakes, streams and waterfalls. For prayer, study and rest.</p>
+          <div class="links"><a href="https://www.youtube.com/playlist?list=PLOSwVMZ-BZbQ" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
+        <li class="card"><img src="yt-spirit.jpg" alt=""><div class="tx">
+          <h3 data-t="spH">Music for Your Spirit</h3>
+          <p data-t="spP">Original songs created by the BSN team, for your quiet time with God, over peaceful scenes.</p>
+          <div class="links"><a href="https://www.youtube.com/playlist?list=PLEvjTd978sYw" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
+        <li class="card"><img src="yt-sleep.jpg" alt=""><div class="tx">
+          <h3 data-t="slH">Sleep Sounds to Soothe the Soul</h3>
+          <p data-t="slP">Fall asleep in peace: gentle music, a dark screen, no ads.</p>
+          <div class="links"><a href="https://www.youtube.com/playlist?list=PLYYS3513Vbig" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
+      </ul>
+    </section>
   </main>
-  <footer>Scripture: King James Version (public domain)</footer>
+
+  <footer>
+    <a href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" data-t="sub">Subscribe on YouTube</a>
+    <span data-t="freeN">(free, nothing to pay, ever)</span><br>
+    <span data-t="ft">Scripture: King James Version (public domain)</span>
+  </footer>
+<script>
+// The page always opens at its top (no jump back to an old scroll place).
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+window.addEventListener('load', function () { if (!location.hash || location.hash === '#top') window.scrollTo(0, 0); });
+(function () {
+  var NB ='https://bsn-notebook.pages.dev/', ASK = NB + 'ask-michael', W = {
+    en: {},
+    fr: {
+      nbK: 'Gratuit pour tous', nbH: 'Carnet BSN',
+      nbP: 'Votre propre carnet biblique, page par page. Choisissez un chapitre, puis écrivez, surlignez, enregistrez, imprimez et sauvegardez vos notes.',
+      nb1: 'Toute la Bible : Louis Segond 1910, King James et Reina-Valera 1909',
+      nb2: 'Vos notes restent sur votre appareil. Pas de compte, pas de connexion.',
+      nb3: 'Gratuit, rien à payer, jamais.', go: 'Ouvrir votre carnet biblique gratuit',
+      misH: 'Notre mission',
+      misP: 'Amener chacun dans la Parole de Dieu avec une seule application multi-outils gratuite, pour votre usage personnel : lecture de la Bible, notes, études, prières et vidéos, en anglais, en français et en espagnol. Vivante, elle grandit chaque jour, construite avec vous.',
+      goalH: 'Notre but principal pour vous',
+      goalP: 'Chaque personne compte pour Dieu. Dites-nous ce qui aiderait votre propre marche avec Lui : Michael, notre assistant BSN, vous répond et transmet votre souhait à notre équipe. Ce que le plus de gens demandent, nous le construisons ensuite.',
+      goalFree: 'Gratuit : jamais de coût, d’inscription ni de frais.',
+      verse: '« Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier. » — Psaume 119:105 (Louis Segond 1910)',
+      askH: 'Dites-nous ce dont vous avez besoin',
+      askP: 'Demandez ce qui aiderait votre propre marche avec Dieu. Michael, notre assistant BSN, vous répond et transmet votre souhait à notre équipe.',
+      askB: 'Dites-nous ce dont vous avez besoin : demandez à Michael ▶', ytH: 'Sur notre chaîne YouTube',
+      kjvH: 'Bible King James lue (en anglais)',
+      kjvP: 'Toute la Bible King James en vidéo. Un surlignage jaune suit les mots. Nouveaux chapitres chaque jour.',
+      watch: 'Regarder sur YouTube ▶', stH: 'Étude biblique',
+      stP: 'Une vidéo d’étude pour chaque chapitre, avec un guide d’étude gratuit : mots clés, questions et une prière (en anglais).',
+      stA: 'Regarder l’étude de Genèse 1 ▶', stPdf: 'Guide d’étude gratuit de Genèse 1 (PDF) ▶',
+      prH: 'Prière du jour', prP: 'Une vidéo de prière de 2 minutes chaque jour, à partir du 1er janvier 2027.',
+      prA: 'Abonnez-vous pour la voir en premier ▶', freeN: '(gratuit, rien à payer, jamais)',
+      muH: 'Musique de louange instrumentale',
+      muP: 'Des heures de musique de louange paisible, sans paroles, sur des lacs, des ruisseaux et des cascades. Pour la prière, l’étude et le repos.',
+      spH: 'Musique pour votre esprit',
+      spP: 'Des chants originaux créés par l’équipe BSN (en anglais), pour votre moment de calme avec Dieu, sur des paysages paisibles.',
+      slH: 'Sons pour dormir et apaiser l’âme', slP: 'Endormez-vous en paix : musique douce, écran sombre, sans publicité.',
+      sub: 'S’abonner sur YouTube', ft: 'Écritures : Louis Segond 1910 et King James Version (domaine public)'
+    },
+    es: {
+      nbK: 'Gratis para todos', nbH: 'Cuaderno BSN',
+      nbP: 'Tu propio cuaderno bíblico, página por página. Elige un capítulo, luego escribe, resalta, guarda, imprime y respalda tus notas.',
+      nb1: 'Toda la Biblia: Reina-Valera 1909, King James y Louis Segond 1910',
+      nb2: 'Tus notas se quedan en tu dispositivo. Sin cuenta, sin iniciar sesión.',
+      nb3: 'Gratis, nada que pagar, nunca.', go: 'Abrir tu cuaderno bíblico gratis',
+      misH: 'Nuestra misión',
+      misP: 'Llevar a todos a la Palabra de Dios con una sola aplicación gratis de muchas herramientas, para tu uso personal: lectura de la Biblia, notas, estudios, oraciones y videos, en inglés, francés y español. Viva, crece cada día y la construimos contigo.',
+      goalH: 'Nuestra meta principal para ti',
+      goalP: 'Cada persona importa a Dios. Dinos lo que ayudaría a tu propio caminar con Él: Michael, nuestro ayudante de BSN, te responde y lleva tu deseo a nuestro equipo. Lo que más personas piden, lo construimos después.',
+      goalFree: 'Gratis: nunca un costo, un registro ni una tarifa.',
+      verse: '“Lámpara es á mis pies tu palabra, Y lumbrera á mi camino.” — Salmos 119:105 (Reina-Valera 1909)',
+      askH: 'Dinos lo que necesitas',
+      askP: 'Pide lo que ayudaría a tu propio caminar con Dios. Michael, nuestro ayudante de BSN, te responde y lleva tu deseo a nuestro equipo.',
+      askB: 'Dinos lo que necesitas: pregunta a Michael ▶', ytH: 'En nuestro canal de YouTube',
+      kjvH: 'Biblia King James narrada (en inglés)',
+      kjvP: 'Toda la Biblia King James en video. Un resaltado amarillo sigue las palabras. Nuevos capítulos cada día.',
+      watch: 'Ver en YouTube ▶', stH: 'Estudio bíblico',
+      stP: 'Un video de estudio para cada capítulo, con una guía de estudio gratis: palabras clave, preguntas y una oración (en inglés).',
+      stA: 'Ver el estudio de Génesis 1 ▶', stPdf: 'Guía de estudio gratis de Génesis 1 (PDF) ▶',
+      prH: 'Oración diaria', prP: 'Un video de oración de 2 minutos cada día, desde el 1 de enero de 2027.',
+      prA: 'Suscríbete para verlo primero ▶', freeN: '(gratis, nada que pagar, nunca)',
+      muH: 'Música de adoración instrumental',
+      muP: 'Horas de música de adoración tranquila, sin palabras, sobre lagos, arroyos y cascadas. Para la oración, el estudio y el descanso.',
+      spH: 'Música para tu espíritu',
+      spP: 'Canciones originales creadas por el equipo de BSN (en inglés), para tu tiempo a solas con Dios, sobre paisajes tranquilos.',
+      slH: 'Sonidos para dormir y calmar el alma', slP: 'Duérmete en paz: música suave, pantalla oscura, sin anuncios.',
+      sub: 'Suscribirse en YouTube', ft: 'Escrituras: Reina-Valera 1909 y King James Version (dominio público)'
+    }
+  };
+  // English words are the ones written in the page.
+  [].forEach.call(document.querySelectorAll('[data-t]'), function (el) { W.en[el.getAttribute('data-t')] = el.textContent; });
+  // Language: ?lang= in the address, then the visitor's own pick, then the browser language.
+  var picked = new URLSearchParams(location.search).get('lang');
+  if (!W[picked]) { try { picked = localStorage.getItem('bsn-front-lang'); } catch (e) { picked = null; } }
+  if (!W[picked]) picked = null;
+  function show(L, chosen) {
+    var w = W[L];
+    document.documentElement.lang = L;
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (el) {
+      var k = el.getAttribute('data-t'); if (w[k]) el.textContent = w[k];
+    });
+    // A chosen language goes along to the Notebook and to Ask Michael (?lang=), so they open in the same language.
+    document.getElementById('go').href = chosen ? NB + '?lang=' + L : NB;
+    document.getElementById('ask').href = chosen ? ASK + '?lang=' + L : ASK;
+    [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-l') === L ? 'true' : 'false');
+    });
+  }
+  var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  show(picked || (W[nav] ? nav : 'en'), !!picked);
+  [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
+    b.addEventListener('click', function () {
+      var L = b.getAttribute('data-l');
+      try { localStorage.setItem('bsn-front-lang', L); } catch (e) {}
+      show(L, true);
+    });
+  });
+})();
+</script>
 </body>
 </html>
