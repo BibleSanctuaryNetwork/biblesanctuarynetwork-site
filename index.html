@@ -39,7 +39,12 @@
   .nb li.free { color:var(--beige); font-weight:bold; }
   .go { display:inline-block; background:var(--yellow); color:#000; text-decoration:none; border-radius:999px; padding:16px 34px;
         font-size:1.5rem; font-weight:bold; box-shadow:0 6px 24px rgba(255,230,0,.25); }
-  .go:hover, .go:focus-visible { background:#fff27a; }
+  .nb .tools { margin-top:20px; }
+.nb .tools h3 { font-size:1.05rem; color:var(--beige); font-weight:bold; margin:0 0 8px; }
+.nb .tools .row { display:flex; flex-wrap:wrap; gap:7px; }
+.nb .tools a { display:inline-block; border:2px solid var(--teal); color:var(--teal); text-decoration:none; font-weight:bold; border-radius:999px; padding:6px 14px; font-size:1rem; }
+.nb .tools a:hover, .nb .tools a:focus-visible { background:rgba(45,212,191,.12); }
+.go:hover, .go:focus-visible { background:#fff27a; }
 
   /* Mission + main goal (top) */
   .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
@@ -121,6 +126,7 @@
           <li class="free" data-t="nb3">Free, nothing to pay, ever.</li>
         </ul>
         <a class="go" id="go" href="https://bsn-notebook.pages.dev/" data-t="go">Open your free Bible Notebook</a>
+        <div class="tools" aria-labelledby="tlH"><h3 id="tlH" data-t="tlH">Free tools for your Notebook. Click here.</h3><div class="row"><a class="tool" data-p="study-guide" href="https://bsn-notebook.pages.dev/study-guide" data-t="tl1">Study Guide</a><a class="tool" data-p="prayer-section" href="https://bsn-notebook.pages.dev/prayer-section" data-t="tl2">Prayer</a><a class="tool" data-p="prayer-finder" href="https://bsn-notebook.pages.dev/prayer-finder" data-t="tl3">Find a Prayer</a><a class="tool" data-p="watch-by-subject" href="https://bsn-notebook.pages.dev/watch-by-subject" data-t="tl4">Watch by Subject</a><a class="tool" data-p="community-prayer-wall" href="https://bsn-notebook.pages.dev/community-prayer-wall" data-t="tl5">Community Prayer Wall</a><a class="tool" data-p="pray-for-others" href="https://bsn-notebook.pages.dev/pray-for-others" data-t="tl6">Pray for Others</a></div></div>
       </div>
     </section>
 
@@ -171,6 +177,7 @@ window.addEventListener('load', function () { if (!location.hash || location.has
   var NB ='https://bsn-notebook.pages.dev/', ASK = NB + 'ask-michael', W = {
     en: {},
     fr: {
+      tlH: 'Outils gratuits pour votre carnet. Cliquez ici.', tl1: 'Guide d’étude', tl2: 'Prière', tl3: 'Trouver une prière', tl4: 'Regarder par sujet', tl5: 'Mur de prière communautaire', tl6: 'Prier pour les autres', 
       nbK: 'Gratuit pour tous', nbH: 'Carnet BSN',
       nbP: 'Votre propre carnet biblique, page par page. Choisissez un chapitre, puis écrivez, surlignez, enregistrez, imprimez et sauvegardez vos notes.',
       nb1: 'Toute la Bible : Louis Segond 1910, King James et Reina-Valera 1909',
@@ -200,6 +207,7 @@ window.addEventListener('load', function () { if (!location.hash || location.has
       sub: 'S’abonner sur YouTube', ft: 'Écritures : Louis Segond 1910 et King James Version (domaine public)'
     },
     es: {
+      tlH: 'Herramientas gratis para tu cuaderno. Haz clic aquí.', tl1: 'Guía de estudio', tl2: 'Oración', tl3: 'Buscar una oración', tl4: 'Ver por tema', tl5: 'Muro de Oración Comunitario', tl6: 'Orar por otros', 
       nbK: 'Gratis para todos', nbH: 'Cuaderno BSN',
       nbP: 'Tu propio cuaderno bíblico, página por página. Elige un capítulo, luego escribe, resalta, guarda, imprime y respalda tus notas.',
       nb1: 'Toda la Biblia: Reina-Valera 1909, King James y Louis Segond 1910',
@@ -244,6 +252,8 @@ window.addEventListener('load', function () { if (!location.hash || location.has
     // A chosen language goes along to the Notebook and to Ask Michael (?lang=), so they open in the same language.
     document.getElementById('go').href = chosen ? NB + '?lang=' + L : NB;
     document.getElementById('ask').href = chosen ? ASK + '?lang=' + L : ASK;
+    // v6: each free tool opens in the same language too
+    [].forEach.call(document.querySelectorAll('.tools a.tool'), function (a) { a.href = NB + a.getAttribute('data-p') + (chosen ? '?lang=' + L : ''); });
     [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-l') === L ? 'true' : 'false');
     });
