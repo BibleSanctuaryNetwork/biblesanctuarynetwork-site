@@ -84,6 +84,19 @@
                              h1 { font-size:1.45rem; } .nb { padding:18px; } .nb h2 { font-size:2rem; }
                              .go { font-size:1.25rem; padding:14px 22px; display:block; text-align:center; }
                              .grid { grid-template-columns:1fr; } }
+  /* v10 (Marco 1 Dec): visits box between the name and the language pills; digits roll up like an odometer */
+  .visits { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; height:42px; padding:0 10px;
+            border:2px solid var(--blue); border-radius:14px; background:linear-gradient(145deg, rgba(56,148,222,.22), var(--panel) 70%);
+            box-shadow:0 4px 16px rgba(0,0,0,.5); }
+  .visits[hidden] { display:none; }
+  .visits .vl { color:var(--beige); font-size:.68rem; font-weight:bold; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; line-height:1; }
+  .odo { display:flex; align-items:flex-end; gap:2px; font-size:1.3rem; font-weight:bold; line-height:1; color:#fff; }
+  .odo .d { position:relative; width:.78em; height:1.15em; overflow:hidden; border-radius:5px; background:#000;
+            border:1px solid rgba(160,200,240,.35); box-shadow:inset 0 6px 6px -4px rgba(255,255,255,.12), inset 0 -6px 6px -4px rgba(0,0,0,.8); }
+  .odo .d i { position:absolute; left:0; right:0; top:0; display:block; font-style:normal; text-align:center;
+              transition:transform 1.8s cubic-bezier(.2,.75,.25,1); }
+  .odo .d i b { display:block; height:1.15em; line-height:1.15em; font-weight:bold; }
+  .odo .s { color:var(--beige); padding:0 1px; }
 </style>
 </head>
 <body>
@@ -93,6 +106,8 @@
       <img class="logo" src="profile.jpg" alt="">
       <h1>Bible Sanctuary Network</h1>
     </div>
+    <!-- v10 (Marco 1 Dec): rolling visits counter (every visit, no limit) -->
+    <div class="visits" id="visits" hidden><span class="vl" data-t="vtL">Visits since Nov 24, 2026</span><span class="odo" id="odo" role="img"></span></div>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-l="en" lang="en">English</button>
       <button type="button" data-l="fr" lang="fr">Français</button>
@@ -173,10 +188,58 @@
 // The page always opens at its top (no jump back to an old scroll place).
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 window.addEventListener('load', function () { if (!location.hash || location.hash === '#top') window.scrollTo(0, 0); });
+// v10 (Marco 1 Dec): visit counter. No cookies, nothing personal kept: only the day and the number of opens.
+var CB = 'https://bsn-notebook.pages.dev/';
+try { fetch(CB + 'count?s=front', { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function () {}); } catch (e) {}
+// rolling digit tiles (odometer)
+function bsnOdo(odo, v, delay, base) {
+  base = base || 1.05;
+  var s = v.toLocaleString(document.documentElement.lang || 'en'), cells = odo.children, same = cells.length === s.length;
+  // Marco 1 Dec: auto-fit up to 1,000,000+ : more digits = smaller digits, so the box never grows and the row never wraps
+  odo.style.fontSize = (s.length <= 5 ? base : Math.max(base * 0.62, base * 5 / s.length)) + 'rem';
+  odo.setAttribute('aria-label', s);
+  if (!same) {   // new digit count: build the windows, each starts at 0 and rolls up
+    odo.innerHTML = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = document.createElement('span');
+      if (/\d/.test(s[i])) { c.className = 'd'; c.innerHTML = '<i>' + '0123456789'.split('').map(function (n) { return '<b>' + n + '</b>'; }).join('') + '</i>'; }
+      else { c.className = 's'; c.textContent = s[i] === ' ' || s[i] === ' ' ? ' ' : s[i]; }
+      odo.appendChild(c);
+    }
+    void odo.offsetWidth;
+  }
+  setTimeout(function () {
+    for (var k = 0; k < s.length; k++) {
+      var cell = odo.children[k];
+      if (cell && cell.className === 'd') cell.firstChild.style.transform = 'translateY(' + (-1.15 * +s[k]) + 'em)';
+    }
+  }, delay || 0);
+}
+window.bsnVisits = (function () {
+  var box = document.getElementById('visits'), odo = document.getElementById('odo'), v = null, first = true;
+  function draw(val) {
+    if (typeof val === 'number') v = val;
+    if (v === null) return;
+    box.hidden = false;
+    bsnOdo(odo, v, first ? 150 : 0); first = false;
+  }
+  function load() {
+    try {
+      fetch(CB + 'count/notebook', { cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && typeof j.visits === 'number') draw(j.visits); }).catch(function () {});
+    } catch (e) {}
+  }
+  load();
+  // keeps rolling while the page is open: new visits roll in every 30 seconds
+  setInterval(function () { if (!document.hidden) load(); }, 30000);
+  return function () { draw(); };   // language change: redraw with the right separators
+})();
 (function () {
   var NB ='https://bsn-notebook.pages.dev/', ASK = NB + 'ask-michael', W = {
     en: {},
     fr: {
+      vtL: 'Visites depuis le 24 nov. 2026',
       tlH: 'Outils gratuits pour votre carnet. Cliquez ici.', tl1: 'Guide d’étude', tl2: 'Prière', tl3: 'Trouver une prière', tl4: 'Regarder par sujet', tl5: 'Mur de prière communautaire', tl6: 'Prier pour les autres', 
       nbK: 'Gratuit pour tous', nbH: 'Carnet BSN',
       nbP: 'Votre propre carnet biblique, page par page. Choisissez un chapitre, puis écrivez, surlignez, enregistrez, imprimez et sauvegardez vos notes.',
@@ -207,6 +270,7 @@ window.addEventListener('load', function () { if (!location.hash || location.has
       sub: 'S’abonner sur YouTube', ft: 'Écritures : Louis Segond 1910 et King James Version (domaine public)'
     },
     es: {
+      vtL: 'Visitas desde el 24 nov. 2026',
       tlH: 'Herramientas gratis para tu cuaderno. Haz clic aquí.', tl1: 'Guía de estudio', tl2: 'Oración', tl3: 'Buscar una oración', tl4: 'Ver por tema', tl5: 'Muro de Oración Comunitario', tl6: 'Orar por otros', 
       nbK: 'Gratis para todos', nbH: 'Cuaderno BSN',
       nbP: 'Tu propio cuaderno bíblico, página por página. Elige un capítulo, luego escribe, resalta, guarda, imprime y respalda tus notas.',
@@ -254,6 +318,7 @@ window.addEventListener('load', function () { if (!location.hash || location.has
     document.getElementById('ask').href = chosen ? ASK + '?lang=' + L : ASK;
     // v6: each free tool opens in the same language too
     [].forEach.call(document.querySelectorAll('.tools a.tool'), function (a) { a.href = NB + a.getAttribute('data-p') + (chosen ? '?lang=' + L : ''); });
+    if (window.bsnVisits) window.bsnVisits();
     [].forEach.call(document.querySelectorAll('.langs button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-l') === L ? 'true' : 'false');
     });
