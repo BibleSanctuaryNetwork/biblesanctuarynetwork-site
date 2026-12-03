@@ -505,7 +505,7 @@
 // The page always opens at its top (no jump back to an old scroll place).
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 window.addEventListener('load', function () { if (!location.hash || location.hash === '#top') window.scrollTo(0, 0); });
-// Visit counter (no cookies, nothing personal kept: only the day and the number of opens).
+// Visit counter (nothing personal kept: only the day and the number of opens; each browser counts once per 24 hours).
 // v8: on the hidden test site the counts go to the test site's own counter, everywhere else to the Notebook's.
 var CB = /^bsn-notebook-test\.pages\.dev$/.test(location.hostname) ? location.origin + '/' : 'https://bsn-notebook.pages.dev/';
 // hidden test site: the tab title and a red bar say TEST, so it is never mixed up with the real site
@@ -523,7 +523,13 @@ if (CB !== 'https://bsn-notebook.pages.dev/') {
 // Marco 3 Dec 'Yes, leave us out': our own browsers (set once with ?us=1, from the /count/us page) never count a visit or a click
 var BSN_US = false;
 try { if (/[?&]us=1(&|$)/.test(location.search)) localStorage.setItem('bsn-us', '1'); BSN_US = localStorage.getItem('bsn-us') === '1'; } catch (e) {}
-try { if (!BSN_US) fetch(CB + 'count?s=front', { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function () {}); } catch (e) {}
+// Marco 3 Dec 'only one click for every 24 hours': this browser sends each count (front visit, Notebook button) once per 24 hours
+function bsnOnce(s) {
+  try { var k = 'bsn-cnt-' + s, t = +localStorage.getItem(k) || 0, now = Date.now();
+    if (now - t < 86400000) return false; localStorage.setItem(k, String(now)); } catch (e) {}
+  return true;
+}
+try { if (!BSN_US && bsnOnce('front')) fetch(CB + 'count?s=front', { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function () {}); } catch (e) {}
 // Marco 1 Dec: rolling visits box (top row). Real number = every page open on the site (front page + tool pages), no limit.
 // ?estimate=1 shows the estimate instead: about 1,450 visits if the site had been up since day one (17 Oct 2026).
 var VISIT_EST = 1450;
@@ -728,7 +734,7 @@ window.bsnVisits = (function () {
   }
   document.getElementById('go').addEventListener('click', function (e) {
     var href = this.href;
-    if (!demo && !BSN_US) try { fetch(CB + 'count?s=go', { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function () {}); } catch (e2) {}
+    if (!demo && !BSN_US && bsnOnce('go')) try { fetch(CB + 'count?s=go', { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(function () {}); } catch (e2) {}
     if (n === null) return;   // no number (counter not reachable): the Notebook just opens
     var seen = null;
     if (!demo) { try { seen = localStorage.getItem('bsn-front-congrats'); } catch (e3) { return; } }
