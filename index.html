@@ -6,6 +6,14 @@
 <title>Bible Sanctuary Network (BSN)</title>
 <meta name="description" content="Free Bible Notebook from Bible Sanctuary Network (BSN), in English, French and Spanish. Nothing to pay, ever.">
 <link rel="icon" href="profile.jpg">
+<script>
+/* GREEN locked banner (Marco 3 Dec): 190 px tall on a normal 1920-wide computer; other computers keep the same look, scaled. */
+(function () {
+  var d = document.documentElement;
+  function fit() { d.style.setProperty('--bk', (window.innerWidth / 1920).toFixed(4)); }
+  fit(); window.addEventListener('resize', fit);
+})();
+</script>
 <style>
   :root { --navy:#0a0e26; --panel:#111735; --blue:#3894de; --beige:#e6cc8c; --pale:#a0c8f0; --yellow:#ffe600; --teal:#2dd4bf; }
   * { box-sizing:border-box; margin:0; }
@@ -307,10 +315,39 @@
   .tiles a.tool .tc { grid-row:3; grid-column:1 / -1; }
   .tiles a.tool .tgo { grid-row:4; grid-column:1 / -1; }
   @media (max-width:480px) { .tiles .tx b { min-height:0; } }
+  /* GREEN LOCKED banner (Marco 3 Dec 'lock the banner size and look'; built from review\normal computer view.html).
+     Never change without #MARCO-UNLOCK. Computers only: 190 px at 1920 wide (smaller laptops = same look, scaled by --bk),
+     picture pinned at the top so the cut is from the Bible side; visits box floating in the middle of the mountain space;
+     Subscribe above English/Français/Español on the waterfall. The name stays for screen readers (h1). */
+  .hdright { display:contents; } .ysub { display:none; } .odo .z { display:none; }
+  @media (min-width:861px) {
+    .hd { position:relative; height:calc(190px * var(--bk, 1)); overflow:hidden; border-bottom:3px solid var(--blue); }
+    .hd .bannerwrap { position:absolute; inset:0; }
+    .hd .bannerwrap picture { display:block; height:100%; }
+    .hd .banner { width:100%; height:100% !important; max-height:none !important; object-fit:cover; object-position:50% 0% !important; border-bottom:0; }
+    .hd .bannerwrap a { display:none; }
+    .hd .top { position:absolute; inset:0; max-width:none; margin:0; padding:0; display:block; }
+    .hd .brand { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .hd .visits { position:absolute; left:10.05%; top:50%; transform:translate(-50%,-50%) scale(var(--bk, 1)); height:auto !important;
+                  gap:5px !important; padding:7px 16px !important; }
+    .hd .visits .vl, .hd .visits .vl.est { font-size:13px !important; letter-spacing:.06em !important; color:#f3e2b3; }
+    .hd .visits .odo { font-size:30px !important; }
+    .hd .odo .z { display:block; } .hd .odo .d.z i { color:#000; } .hd .odo .s.z { visibility:hidden; }
+    .hd .hdright { position:absolute; right:14px; bottom:8px; display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+                   transform:scale(var(--bk, 1)); transform-origin:100% 100%; }
+    .hd .ysub { display:inline-block; background:#e11; color:#fff; font:bold 20px Arial, sans-serif; padding:9px 18px; border-radius:999px; text-decoration:none; }
+    .hd .ysub:hover { box-shadow:0 0 14px 4px rgba(255,255,255,.35); }
+    .hd .langs { gap:6px; flex-wrap:nowrap; }
+    .hd .langs button { height:54px; padding:0 18px; font-size:21px; border-width:3px; background:rgba(11,16,32,.8); }
+    .hd .langs button[aria-pressed="true"] { background:var(--yellow); color:#000; }
+  }
 </style>
 </head>
 <body>
-  <div class="bannerwrap"><img class="banner" src="banner.jpg" alt="Bible Sanctuary Network (BSN)">
+  <!-- GREEN locked look (Marco 3 Dec): computers = banner 190 px (cut from the bottom), visits floating on the mountain,
+       Subscribe + English/Français/Español on the waterfall. Phones + upright tablets keep their own look. -->
+  <header class="hd">
+  <div class="bannerwrap"><picture><source media="(min-width:861px)" srcset="banner-nolike.jpg"><img class="banner" src="banner.jpg" alt="Bible Sanctuary Network (BSN)"></picture>
     <a class="bnlike" href="https://www.youtube.com/@BibleSanctuaryNetwork/videos" target="_blank" rel="noopener" aria-label="Like our videos on YouTube" title="Like our videos on YouTube"></a>
     <a class="bnsub" href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe on YouTube" title="Subscribe on YouTube"></a>
     <a class="bnwords" href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe on YouTube" title="Subscribe on YouTube"></a></div>
@@ -321,14 +358,15 @@
     var spots={bnlike:[1798,300,62,62],bnsub:[1947,300,62,62],bnwords:[1882,390,145,26]}; // centre x, centre y, half width, half height
     function place(){
       var W=img.clientWidth,H=img.clientHeight; if(!W||!H) return;
-      var s=Math.max(W/2560,H/424),ox=(W-2560*s)/2,oy=(H-424*s)/2;
+      var py=parseFloat((getComputedStyle(img).objectPosition||'50% 50%').split(' ')[1]); if(isNaN(py)) py=50;
+      var s=Math.max(W/2560,H/424),ox=(W-2560*s)/2,oy=(H-424*s)*py/100;
       for(var k in spots){ var a=document.querySelector('.bannerwrap a.'+k); if(!a) continue; var p=spots[k];
         a.style.left=(ox+(p[0]-p[2])*s)+'px'; a.style.top=(oy+(p[1]-p[3])*s)+'px';
         a.style.width=(2*p[2]*s)+'px'; a.style.height=(2*p[3]*s)+'px'; }
     }
     if(img.complete) place(); img.addEventListener('load',place); window.addEventListener('resize',place);
   })();
-  </script></div>
+  </script>
   <div class="top">
     <div class="brand">
       <img class="logo" src="profile.jpg" alt="">
@@ -336,12 +374,16 @@
     </div>
     <!-- Marco 1 Dec: rolling visits counter in the empty space of the top row (every visit, no limit) -->
     <div class="visits" id="visits" hidden><span class="vl" data-t="vtL">Visits since Nov 24, 2026</span><span class="vl est" data-t="vtE" hidden>Estimate since day one</span><span class="odo" id="odo" role="img"></span></div>
+    <div class="hdright">
+    <a class="ysub" href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" data-t="ysub">&#9654; Subscribe</a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-l="en" lang="en">English</button>
       <button type="button" data-l="fr" lang="fr">Français</button>
       <button type="button" data-l="es" lang="es">Español</button>
     </div>
+    </div>
   </div>
+  </header>
 
   <main>
     <div class="two">
@@ -536,18 +578,22 @@ var VISIT_EST = 1450;
 // test site only: ?fake=303000000 shows how a big number fits (visits box and Join pill)
 var FAKE = (CB !== 'https://bsn-notebook.pages.dev/') && +new URLSearchParams(location.search).get('fake');
 // Marco 1 Dec: rolling digit tiles (odometer), shared by the visits box and the Join pill
-function bsnOdo(odo, v, delay, base) {
+function bsnOdo(odo, v, delay, base, pad) {
   base = base || 1.05;
-  var s = v.toLocaleString(document.documentElement.lang || 'en'), cells = odo.children, same = cells.length === s.length;
+  var s = v.toLocaleString(document.documentElement.lang || 'en'), np = 0;
+  // Marco 3 Dec 'keep the visible numbers' (visits box on computers): room for 330,000,000; the zeros in front are dark boxes
+  if (pad) { var t = pad.toLocaleString(document.documentElement.lang || 'en'); if (t.length > s.length) { np = t.length - s.length; s = t.slice(0, np).replace(/\d/g, '0') + s; } }
+  var cells = odo.children, same = cells.length === s.length;
   // Marco 1 Dec: auto-fit up to 1,000,000+ : more digits = smaller digits, so the box never grows and the row never wraps
-  odo.style.fontSize = (s.length <= 5 ? base : Math.max(base * 0.62, base * 5 / s.length)) + 'rem';
-  odo.setAttribute('aria-label', s);
+  var rl = s.length - np;   // real digits only (dark zeros do not count)
+  odo.style.fontSize = (rl <= 5 ? base : Math.max(base * 0.62, base * 5 / rl)) + 'rem';
+  odo.setAttribute('aria-label', s.slice(np));
   if (!same) {   // new digit count: build the windows, each starts at 0 and rolls up
     odo.innerHTML = '';
     for (var i = 0; i < s.length; i++) {
       var c = document.createElement('span');
-      if (/\d/.test(s[i])) { c.className = 'd'; c.innerHTML = '<i>' + '0123456789'.split('').map(function (n) { return '<b>' + n + '</b>'; }).join('') + '</i>'; }
-      else { c.className = 's'; c.textContent = s[i] === ' ' || s[i] === ' ' ? ' ' : s[i]; }
+      if (/\d/.test(s[i])) { c.className = i < np ? 'd z' : 'd'; c.innerHTML = '<i>' + '0123456789'.split('').map(function (n) { return '<b>' + n + '</b>'; }).join('') + '</i>'; }
+      else { c.className = i < np ? 's z' : 's'; c.textContent = s[i] === ' ' || s[i] === ' ' ? ' ' : s[i]; }
       odo.appendChild(c);
     }
     void odo.offsetWidth;
@@ -567,7 +613,7 @@ window.bsnVisits = (function () {
     if (typeof val === 'number') v = val;
     if (v === null) return;
     box.hidden = false;
-    bsnOdo(odo, v, first ? 150 : 0); first = false;
+    bsnOdo(odo, v, first ? 150 : 0, 0, 330000000); first = false;
   }
   function load() {
     if (est) { draw(VISIT_EST); return; }
@@ -795,7 +841,7 @@ window.bsnVisits = (function () {
       nb1: 'Toute la Bible : Louis Segond 1910, King James et Reina-Valera 1909',
       nb2: 'Vos notes restent sur votre appareil. Pas de compte, pas de connexion.',
       nb3: 'Gratuit, rien à payer, jamais.', go: 'Ouvrir votre carnet biblique gratuit',
-      vtL: 'Visites depuis le 24 nov. 2026', vtE: 'Estimation depuis le 1er jour',
+      vtL: 'Visites depuis le 24 nov. 2026', vtE: 'Estimation depuis le 1er jour', ysub: '▶ S’abonner',
       cntA: 'Rejoignez', cnt: 'Personnes utilisent déjà leur carnet personnalisé',
       misH: 'Notre mission',
       misP: 'Amener chacun dans la Parole de Dieu avec une seule application multi-outils gratuite, pour votre usage personnel : lecture de la Bible, notes, études, prières et vidéos, en anglais, en français et en espagnol. Vivante, elle grandit chaque jour, construite avec vous.',
@@ -847,7 +893,7 @@ window.bsnVisits = (function () {
       nb1: 'Toda la Biblia: Reina-Valera 1909, King James y Louis Segond 1910',
       nb2: 'Tus notas se quedan en tu dispositivo. Sin cuenta, sin iniciar sesión.',
       nb3: 'Gratis, nada que pagar, nunca.', go: 'Abrir tu cuaderno bíblico gratis',
-      vtL: 'Visitas desde el 24 nov. 2026', vtE: 'Estimación desde el día uno',
+      vtL: 'Visitas desde el 24 nov. 2026', vtE: 'Estimación desde el día uno', ysub: '▶ Suscribirse',
       cntA: 'Únete a', cnt: 'Personas ya usan su cuaderno personalizado',
       misH: 'Nuestra misión',
       misP: 'Llevar a todos a la Palabra de Dios con una sola aplicación gratis de muchas herramientas, para tu uso personal: lectura de la Biblia, notas, estudios, oraciones y videos, en inglés, francés y español. Viva, crece cada día y la construimos contigo.',
