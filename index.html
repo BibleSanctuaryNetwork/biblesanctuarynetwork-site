@@ -170,6 +170,7 @@
   .grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; text-align:left; }
   .card { display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:var(--panel); border:1px solid rgba(56,148,222,.55); }
   .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.card img[src="yt-audio-bible.jpg"] { aspect-ratio:2184/690; object-fit:contain; }   /* Marco 8 Dec: all 66 book tns in one wide picture, never cut on phones */
   .card .tx { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
   .card h3 { font-size:1.25rem; color:#fff; margin-bottom:6px; }
   .card p { font-size:1.02rem; line-height:1.5; color:var(--pale); margin-bottom:12px; }
@@ -686,6 +687,11 @@
           <h3 data-t="slH">Sleep Sounds to Soothe the Soul</h3>
           <p data-t="slP">Fall asleep in peace: gentle music, a dark screen, no ads.</p>
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLYYS3513Vbig" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></div></div>
+          <!-- Marco 8 Dec: 'I approve the 66 whole book audio Bible thumbnails ... put it up as the last section for our YouTube page' -> all 66 in one picture (audio-bible\book_videos\make_tn_wall.py) -->
+          <div class="slide ytp enOnly" aria-hidden="true"><div class="card"><img src="yt-audio-bible.jpg" alt="The 66 books of the Bible, Audio Bible: The Whole Book"><div class="tx">
+          <h3 data-t="abH">Audio Bible: The Whole Book</h3>
+          <p data-t="abP">All 66 books of the King James Bible, each book read from start to finish in one video. Coming soon.</p>
+          <div class="links"><a href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" data-t="prA">Subscribe to see it first &#9654;</a></div></div></div></div>
           <!-- Marco 3 Dec: 'the YouTube pictures are only on the English site' -> the 6 English pages above are English only (enOnly);
                French / Spanish show their OWN channel's videos. Today each channel has only 'Music for your spirit' (2 videos):
                one page each, own picture (the other video than the Newest video page), own playlist. Add a page here when a new kind goes up. -->
@@ -861,6 +867,10 @@
           <h3 data-t="slH">Sleep Sounds to Soothe the Soul</h3>
           <p data-t="slP">Fall asleep in peace: gentle music, a dark screen, no ads.</p>
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLYYS3513Vbig" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
+        <li class="card"><img src="yt-audio-bible.jpg" alt="The 66 books of the Bible, Audio Bible: The Whole Book"><div class="tx">
+          <h3 data-t="abH">Audio Bible: The Whole Book</h3>
+          <p data-t="abP">All 66 books of the King James Bible, each book read from start to finish in one video. Coming soon.</p>
+          <div class="links"><a href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" data-t="prA">Subscribe to see it first &#9654;</a></div></div></li>
       </ul>
     </section>
   </main>
@@ -1279,6 +1289,7 @@ window.bsnVisits = (function () {
       spH: 'Musique pour votre esprit',
       spP: 'Des chants originaux créés par l’équipe BSN (en anglais), pour votre moment de calme avec Dieu, sur des paysages paisibles.',
       slH: 'Sons pour dormir et apaiser l’âme', slP: 'Endormez-vous en paix : musique douce, écran sombre, sans publicité.',
+      abH: 'Bible audio : le livre entier', abP: 'Les 66 livres de la Bible King James, chaque livre lu du début à la fin en une vidéo. Bientôt.',
       sub: 'S’abonner sur YouTube', ft: 'Écritures : Louis Segond 1910 et King James Version (domaine public)'
     },
     es: {
@@ -1329,6 +1340,7 @@ window.bsnVisits = (function () {
       spH: 'Música para tu espíritu',
       spP: 'Canciones originales creadas por el equipo de BSN (en inglés), para tu tiempo a solas con Dios, sobre paisajes tranquilos.',
       slH: 'Sonidos para dormir y calmar el alma', slP: 'Duérmete en paz: música suave, pantalla oscura, sin anuncios.',
+      abH: 'Biblia en audio: el libro completo', abP: 'Los 66 libros de la Biblia King James, cada libro leído de principio a fin en un video. Muy pronto.',
       sub: 'Suscribirse en YouTube', ft: 'Escrituras: Reina-Valera 1909 y King James Version (dominio público)'
     }
   };
