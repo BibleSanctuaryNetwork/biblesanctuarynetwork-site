@@ -1470,7 +1470,12 @@ window.bsnVisits = (function () {
     // Marco 3 Dec: people look quickly (curious ones stay 2-3 min) -> middle box turns every 15 s; What's new box stays 60 s
     // Marco 3 Dec: the computers' right tools box turns like the middle box (15 s); phones' What's new box stays 60 s
     // Marco 4 Dec: 'don't put the automatic switching when I'm looking at the squares' -> ?still=1 (review zoom view only) = no turns, Previous / Next only
-    function start() { clearInterval(t); if (/[?&]still=1\b/.test(location.search)) return; t = setInterval(function () { go(nextK()); }, box.id === 'rot' || window.matchMedia('(min-width:861px)').matches ? 15000 : 60000); }
+    // Marco 9 Dec 'the audio Bible button in the middle tab didn't work': the page turned under his mouse -> no turn while the mouse,
+    // the keyboard or a finger is on the box (a touch holds it 30 s)
+    var touchT = 0;
+    box.addEventListener('touchstart', function () { touchT = Date.now(); }, { passive: true });
+    function held() { return box.matches(':hover') || !!box.querySelector(':focus-visible') || Date.now() - touchT < 30000; }
+    function start() { clearInterval(t); if (/[?&]still=1\b/.test(location.search)) return; t = setInterval(function () { if (!held()) go(nextK()); }, box.id === 'rot' || window.matchMedia('(min-width:861px)').matches ? 15000 : 60000); }
     [].forEach.call(d, function (b, k) { b.addEventListener('click', function () { go(k); start(); }); });
     // Marco 3 Dec: 'I would put arrows instead of dots at the bottom' -> back / next arrows (skip the goal page on computers, like the turns)
     function prevK() { var n = (i - 1 + s.length) % s.length; if (box.id === 'rot' && n === 1 && window.matchMedia('(min-width:861px)').matches) n = 0; return skipEn(n, -1); }
