@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us - Bible Sanctuary Network (BSN)</title>
+<style>html,body{margin:0;min-height:100%;background:#0e1116;color:#f2f4f7;font:700 18px/1.4 system-ui,Segoe UI,Arial,sans-serif}
+.home{display:block;width:max-content;margin:40vh auto 0;padding:12px 22px;border-radius:999px;background:#ffe600;color:#101114;text-decoration:none}</style>
+</head>
+<body>
+<a class="home" href="./" id="home">BSN front page</a>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('lang'), l = q;
+  if (!l) { try { l = localStorage.getItem('bsn-front-lang'); } catch (e) {} }
+  if (!l) l = navigator.language || 'en';
+  l = l.slice(0, 2).toLowerCase(); if (l !== 'fr' && l !== 'es') l = 'en';
+  document.documentElement.lang = l;
+  document.getElementById('home').textContent = { en: 'BSN front page', fr: 'Page d’accueil BSN', es: 'Página de inicio BSN' }[l];
+})();
+</script>
+<script src="contact.js?v=20261214b" data-open="1" data-mic="bsn-mic.js?v=20261214" data-check="prayer-checker.js"></script>
+</body>
+</html>
