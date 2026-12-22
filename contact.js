@@ -1,3 +1,8 @@
+/* Contact us (Marco 14 Dec 2026: "the pill for contact us could be located under the visitor counter ... when somebody clicks it,
+   it turns green with a check mark and brings them to a pop-up page where they can write or talk to us").
+   Used by front/index.html (the pill under the visits box) and write.html (the short link: the pop-up already open).
+   Sends into the SAME private intake as Ask Michael (form + field ids as in ask-michael-answers.js): never a second desk.
+   No email = kind 'comment' (Requests desk); with an email = 'question' (Urgent desk); prayer words = 'prayer'. */
 (function () {
   'use strict';
   if (window.BSNContact) return;
@@ -29,6 +34,7 @@
   var lang = function () { var l = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase(); return W[l] ? l : 'en'; };
   var T = function (k) { return W[lang()][k]; };
 
+  /* the same guards as the Ask Michael page (copied from ask-michael.html) */
   var CRISIS = /suicid|kill myself|end my life|hurt myself|want to die|me tuer|mourir|me faire du mal|en finir|matarme|quitarme la vida|hacerme da[nñ]o|quiero morir/i;
   var RUDE = /(?:fuck|bullshit|horseshit|dipshit|bitch|asshole|arsehole|motherf|dumbass)|(?:^|[^a-zà-ÿ])(?:shit(?!tim|rai|tah)|cunt|wank|dickhead|cocksuck|slut|nigg|faggot|putain|merde|marde|connard|connasse|salope|salaud|encul|foutre|tabarnak|tabarnac|tabarnaque|tabernak|c[âa]liss|k[âa]liss|crisser|hijueputa|hijoputa|mierda|pendej|cabr[oó]n|jodid|j[oó]dete|gilipoll|ching[aou]|culero|maric[oó]n|pelotud|boludo|malparid|conchetumare|conchatumadre)|(?:^|[^a-zà-ÿ])(?:dick|dicks|twat|pussy|fag|fags|kike|stfu|wtf|pute|putes|bordel|crisse|ostie|osti|estie|esti|viarge|ta gueule|nique (?:ta|sa|ton|vos)|niquer|niquez|puta|putas|puto|putos|coño|joder|jodas|jodan|jode|jodes|verga|culo|marica|pinche|carajo|cojones|concha de tu madre|concha tu madre)(?![a-zà-ÿ])/i;
   var LINKY = /https?:|www\.|\.(com|net|org|ru|xyz|io)\b|<\s*\/?\s*[a-z]|javascript:|\{\{|\bselect\b.+\bfrom\b|drop\s+table/i;
@@ -47,7 +53,7 @@
     '.cm textarea{height:128px;resize:none;display:block}.cm textarea:focus,.cm input:focus{outline:3px solid #ffe600;outline-offset:1px}' +
     '.cm-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.cm-a,.cm-b{display:flex;flex-direction:column;gap:8px;min-width:0}' +
     '.cm-count{margin-top:-6px;font-size:13px;color:#b4bccb;text-align:right}' +
-    '.cm .bsn-mic-row{margin:0;justify-content:center;gap:6px}.cm .bsn-mic{width:100%;justify-content:center;min-height:50px;font-size:19px;background:transparent;border:2px solid #ffe600;color:#ffe600}' +
+    '.cm .bsn-mic-row{margin:0;justify-content:center;gap:6px}.cm .bsn-mic{width:100%;justify-content:center;min-height:58px;font-size:21px;font-weight:800;background:#1769e0;border:3px solid #fff;color:#fff;box-shadow:0 0 14px rgba(64,150,255,.75)}' +
     '.cm .bsn-mic .w{margin-left:6px}.cm .bsn-mic.on{background:#c0392b;border-color:#c0392b;color:#fff}.cm .bsn-mic-tip{width:100%;text-align:center;font-size:14px}' +
     '.cm-priv{margin:0;font-size:13px;color:#b4bccb;text-wrap:balance}' +
     '.cm-send{width:100%;min-height:50px;border-radius:999px;border:2px solid #ffe600;background:#ffe600;color:#101114;font:800 20px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer}' +
@@ -65,7 +71,7 @@
   var back, el = {}, opened = false, sentOk = false, meanTimer = 0, loaded = {};
   var pill = document.getElementById('cpill');
 
-  var load = function (src, done) {
+  var load = function (src, done) {   // the shared mic and spelling helpers, only when the box is first opened
     if (loaded[src]) return done && done();
     var s = document.createElement('script'); s.src = src;
     s.onload = function () { loaded[src] = 1; if (done) done(); };
@@ -101,6 +107,7 @@
       send: q('.cm-form .cm-send'), form: q('.cm-wrap'), done: q('.cm-done'), doneP: q('.cm-done p'), x: q('.cm-x'), closeB: q('.cm-close') };
     el.x.onclick = close; el.closeB.onclick = close;
     back.addEventListener('mousedown', function (e) { if (e.target === back) close(); });
+    // the page behind (slides, swipes, arrow keys) must not react to what happens in the box
     ['keydown', 'touchstart', 'touchend', 'click'].forEach(function (n) { back.addEventListener(n, function (e) { if (n === 'keydown' && e.key === 'Escape') close(); e.stopPropagation(); }); });
     el.text.addEventListener('input', function () { changed(); clearTimeout(meanTimer); el.mean.hidden = true; meanTimer = setTimeout(suggest, 1200); });
     el.mail.addEventListener('input', changed);
@@ -125,10 +132,10 @@
     el.stop.hidden = !rude; if (rude) el.stop.textContent = T('gRude');
     el.help.hidden = !CRISIS.test(t);
     if (sentOk) { sentOk = false; el.send.classList.remove('ok'); el.send.textContent = T('send'); }
-    el.send.disabled = rude;
+    el.send.disabled = rude;   // stays bright yellow; an empty press says what to do
   };
   var suggest = function () {
-    var t = el.text.value.trim(), fix = lang() === 'en' && window.BSNCheck && t.length > 3 ? window.BSNCheck('txt', t) : null;
+    var t = el.text.value.trim(), fix = lang() === 'en' && window.BSNCheck && t.length > 3 ? window.BSNCheck('txt', t) : null;   // English only: the checker's word list turns French 'cœur' into 'cœyour'
     if (!fix || fix === t || fix === t + '.') return;
     el.mean.innerHTML = '<span></span>'; el.mean.firstChild.textContent = T('mean') + fix; el.mean.setAttribute('data-fix', fix); el.mean.hidden = false;
   };
@@ -146,7 +153,7 @@
     if (!w.length || letters < 0.6 * text.replace(/\s/g, '').length || w.some(function (x) { return x.length > 25; })) return say('gJunk');
     if (!mailOk(mail)) { say('gMail'); el.mail.focus(); return; }
     var dom = (mail.split('@')[1] || '').toLowerCase();
-    if (BADDOM[dom] && askedDom !== mail) {
+    if (BADDOM[dom] && askedDom !== mail) {   // 'Did you mean' once, never a change by itself: a second press sends what they typed
       askedDom = mail; el.stop.textContent = T('mean') + mail.split('@')[0] + '@' + BADDOM[dom] + ' ?'; el.stop.hidden = false; el.mail.focus(); return; }
     var day = new Date().toDateString(), n = 0;
     try { var c = JSON.parse(localStorage.getItem('bsn-ask-day') || '{}'); n = c.d === day ? c.n : 0; } catch (e) {}
@@ -173,7 +180,7 @@
     back.hidden = false; words();
     load(CHECK);
     load(MIC, mic);
-    if (window.matchMedia('(pointer:fine)').matches) el.text.focus();
+    if (window.matchMedia('(pointer:fine)').matches) el.text.focus();   // on a phone the keyboard would hide the talk button
   };
   var close = function () {
     if (!back || back.hidden) return;
@@ -185,6 +192,7 @@
   if (pill) {
     pill.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
     words();
+    // computers: the pill sits right under the visits box and is about as wide (the box's own size, whatever the language)
     var vis = document.getElementById('visits');
     var place = function () {
       if (!vis) return;

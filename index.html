@@ -10,6 +10,8 @@
 /* Auto-fit tool (Marco 3 Dec): the page is built for a normal 1920-wide computer. A wider screen grows the WHOLE page
    (letters, banner, boxes) by screen width / 1920, so PC 4 (2560 wide) looks like the normal computer, only bigger.
    Phones, tablets, laptops and normal computers are never touched (never shrinks). */
+var BSN_PH = '(max-width:699px) and (min-height:520px)';   /* Marco 9 Dec: upright phones = one screen too */
+var BSN_ONE = '(min-width:861px), (min-width:700px) and (orientation:landscape), (min-width:700px) and (max-width:860px) and (orientation:portrait) and (min-height:640px)';   /* Marco 9 Dec: computers AND upright tablets (iPad / iPad Air) = one page that fills the screen */
 (function () {
   var B = 1920, d = document.documentElement;
   function fit() {
@@ -289,7 +291,7 @@
   #rot .ytp .card a { font-size:1.3rem; }
   /* Marco 3 Dec: 'stretch each picture the biggest you can within the box, without hiding Previous / Next' (computers):
      the card fills the whole page edge to edge; the picture takes all the room the words leave (small side trim only if needed) */
-  @media (min-width:861px) {
+  @media (min-width:861px), (min-width:700px) and (orientation:landscape), (min-width:700px) and (max-width:860px) and (orientation:portrait) and (min-height:640px) {
     #one > .two > #rot .slide.ytp { justify-content:stretch; }
     #one > .two > #rot .ytp .card { flex:1 1 0; max-height:none; margin:0 -14px; }
     #one > .two > #rot .ytp .card img { flex:1 1 0; min-height:0; aspect-ratio:auto; object-fit:contain; object-position:50% 50%; background:#000; }   /* Marco 3 Dec: whole picture in its box, nothing cut */
@@ -334,6 +336,12 @@
   #rot .dots .arw [data-t], #rotNews .dots .arw [data-t] { font-size:15px; }
   #rot .dots .arw::before, #rotNews .dots .arw::before { content:none; }
   #rot .dots .arw:hover, #rotNews .dots .arw:hover { background:#d4af37; color:#1a1406; }
+  /* Good Morning Shorts (Marco 16 Dec "Yes, build it"): a yellow pill on the Previous / Next line, so it takes no extra height. TEST only until his real-site go (SHORTS_LIVE) */
+  #rot .dots:has(.gmpill:not([hidden])) { gap:10px; align-items:center; }
+  #rot .dots .gmpill { display:flex; align-items:center; justify-content:center; gap:6px; height:28px; padding:0 14px; border-radius:14px; background:var(--yellow); border:2px solid var(--yellow); color:#000; font-size:15px; font-weight:bold; line-height:1; text-decoration:none; white-space:nowrap; }
+  #rot .dots .gmpill[hidden] { display:none; }
+  #rot .dots .gmpill:hover, #rot .dots .gmpill:focus-visible { background:#fff27a; }
+  @media (max-width:700px) { #rot .dots:has(.gmpill:not([hidden])) .arw [data-t] { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } }
   @media (prefers-reduced-motion:reduce) { .rot .slide, .rot .slide.on { transition:none; } }
   /* Marco 1 Dec: 'Verse of the day' = last slide of the mission box (31 verses, one per day); compact so the box keeps its height */
   .votd .vlab { font-size:.75rem; font-weight:bold; letter-spacing:.06em; text-transform:uppercase; color:#d4af37; margin-bottom:4px; }
@@ -369,7 +377,16 @@
   .news .sbtn:hover, .news .sbtn:focus-visible { background:#fff27a; }
   /* Marco 1 Dec: 'Start here' slide (Notebook = the frame) + tiny step line on the Study Guide slide; compact so the box keeps the mission box height */
   .news .start .steps { font-weight:bold; color:var(--beige); }
-  .news .nextbar { display:flex; justify-content:center; margin-top:4px; }
+  .news .addbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:6px; }
+  .news .abtn { flex:1 1 120px; min-width:0; box-sizing:border-box; display:flex; align-items:center; justify-content:center; text-align:center; min-height:40px; padding:4px 10px; background:#ffe600; color:#000; border-radius:999px; font-weight:bold; font-size:.85rem; line-height:1.15; text-decoration:none; text-wrap:balance; }
+  .news .abtn:hover, .news .abtn:focus-visible { background:#fff27a; outline:none; }
+  .news .tgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4em; width:100%; box-sizing:border-box; }
+.news .ti { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.2em; min-width:0; padding:.4em .25em; border:2px solid var(--teal); border-radius:.7em;
+  color:#fff; text-decoration:none; font-weight:bold; font-size:max(11px, .6em); line-height:1.15; text-align:center; overflow:hidden; hyphens:none; background:rgba(45,212,191,.06); }
+.news .ti .ic { font-size:1.75em; line-height:1; }
+@media (min-width:700px) and (max-width:1100px) { #one#one > .two > #rotNews .ti { flex-direction:row; justify-content:flex-start; text-align:left; gap:.4em; padding:.15em .4em; border-width:1px; } #one#one > .two > #rotNews .ti .ic { font-size:1.3em; } #one#one > .two > #rotNews .tgrid { gap:.25em; } #one#one > .two > #rotNews .ti:last-child { justify-content:center; } }   @media (min-width:700px) and (max-width:1100px) and (max-height:480px) { #one#one > .two > #rotNews .ti { gap:.2em; padding:.1em .15em; } #one#one > .two > #rotNews .ti .ic { font-size:1.05em; } }   @media (min-width:700px) and (max-width:1100px) { html[lang=fr] #one#one > .two > #rotNews .ti:first-child { gap:.15em; padding:.05em .1em; letter-spacing:-.04em; } }   /* 22 Dec: iPad and a phone held sideways = icon beside its name */
+.news .ti:hover, .news .ti:focus-visible { background:rgba(45,212,191,.2); outline:none; }
+.news .nextbar { display:flex; justify-content:center; margin-top:4px; }
   .news .nextb { border:2px solid #d4af37; background:none; color:#d4af37; font:inherit; font-weight:bold; font-size:.82rem; line-height:1.2;
                  padding:2px 14px; border-radius:999px; cursor:pointer; }
   .news .nextb:hover, .news .nextb:focus-visible { background:rgba(212,175,55,.15); outline:none; }
@@ -426,7 +443,9 @@
      picture pinned at the top so the cut is from the Bible side; visits box floating in the middle of the mountain space;
      Subscribe above English/Français/Español on the waterfall. The name stays for screen readers (h1). */
   .hdright { display:contents; } .ysub { display:none; } .odo .z { display:none; }
-  @media (min-width:861px) {
+  /* 9 Dec (Marco: use the approved banner picture at every size): the Like and Subscribe icons are painted out, so their click spots go too */
+  .bannerwrap a { display:none; }
+  @media (min-width:861px), (min-width:700px) and (orientation:landscape) {
     .hd { position:relative; height:calc(190px * var(--bk, 1)); overflow:hidden; border-bottom:3px solid var(--blue); }
     .hd .bannerwrap { position:absolute; inset:0; }
     .hd .bannerwrap picture { display:block; height:100%; }
@@ -462,7 +481,7 @@
      (Notebook, YouTube, Audio Bible, Ask Michael), edge to edge, 10 px gaps. Mission/news, tools, YouTube cards and footer
      are hidden on computers only (kept in the HTML; phones + upright tablets keep their own look). */
   .t4 { display:none; }
-  @media (min-width:861px) {
+  @media (min-width:861px), (min-width:700px) and (orientation:landscape), (min-width:700px) and (max-width:860px) and (orientation:portrait) and (min-height:640px) {
     body { display:flex; flex-direction:column; height:calc(100vh / var(--fitk, 1)); overflow:hidden; }
     .hd { flex:none; }
     #one { flex:1; min-height:0; max-width:none; width:100%; margin:0; padding:10px; display:grid; gap:10px;
@@ -565,7 +584,10 @@
     #one > .t4.tapp { display:none; }
     #one > .two > #rotNews { display:flex; grid-column:3; grid-row:1; height:100%; min-height:0; margin:0; flex-direction:column; justify-content:center;
                              border-width:3px; border-radius:18px; overflow:hidden; padding:16px 22px 10px; }
+    #one > .two > #rotNews .slide.phOnly { display:none; }   /* 16 Dec: phone-only pages never show here, and they pushed Previous / Next out of the box on a flat phone */
     #one > .two > #rotNews .nextbar { display:none; }
+    #one > .two > #rotNews .addbar { margin-top:6px; gap:8px; }
+    #one > .two > #rotNews .abtn { font-size:clamp(11px,1.05vw,16px); min-height:clamp(28px,4vh,38px); padding:3px 8px; }
     #one > .two > #rotNews .dots { display:flex; margin-top:4px; }
     #one > .two > #rotNews .slides { min-width:0; }
     #one > .two > #rotNews .slide { min-width:0; font-size:var(--fc,19px); text-align:center; align-items:center; }
@@ -582,17 +604,109 @@
     #one > .two > #rotNews p:last-child { margin-bottom:0; }
     #one > .two > #rotNews .spot .step2 { font-size:.72em; margin-bottom:.7em; }
     #one > .two > #rotNews .sbtn { font-size:.85em; padding:.35em 1.1em; }
+    #one > .two > #rotNews .tgrid { gap:.5em; grid-template-columns:repeat(2,minmax(0,1fr)); } #one > .two > #rotNews .ti:last-child:nth-child(odd) { grid-column:1 / -1; } #one > .two > #rotNews .ti { padding:.75em .25em; gap:.4em; } #one > .two > #rotNews .ti .ic { font-size:2.6em; }   /* 21 Dec: big icons fill the box */
     #one > .two > #rotNews .soonp { display:inline-block; border:2px solid #d4af37; color:#d4af37; font-weight:bold; font-size:.85em; padding:.3em 1.2em; border-radius:999px; }
   }
-  /* Contact us pill under the visits box */
+  /* Marco 9 Dec (device views: 'iPad and iPad Air have a dark space at the bottom we could be using'): UPRIGHT TABLETS (700-860 wide,
+     taller than wide) = the same one-page look as computers, no scrolling, laid out for a tall narrow screen:
+     big Notebook box on top (picture | words | yellow button), mission box + free-tools box side by side under it.
+     Everything grows with the screen (--u follows the width AND the height), so iPad (768x954) and iPad Air (820x1106) are both filled.
+     The header keeps its phone/tablet look (the GREEN banner is for computers only). */
+  @media (min-width:700px) and (max-width:1100px) and (orientation:portrait) and (min-height:640px) {
+    :root { --u:min(2.3vw, 1.7vh); }
+    body { height:100vh; height:100dvh; }
+    #one { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); grid-template-rows:minmax(0,1.22fr) minmax(0,1fr); gap:calc(var(--u) * .8); padding:calc(var(--u) * .8); }
+    #one > .nb { grid-column:1 / span 2; grid-row:1; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);
+                 grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr) auto; column-gap:calc(var(--u) * 1.8); row-gap:0;
+                 padding:calc(var(--u) * 1.1) calc(var(--u) * 1.5); text-align:left; align-items:center; justify-items:stretch; }
+    #one > .nb > div { display:contents; }
+    #one > .nb .shot { grid-column:1; grid-row:1 / span 5; width:100%; height:100%; max-width:none; margin:0; align-self:stretch; object-fit:contain; object-position:50% 50%; }
+    #one > .nb h2 { display:block; grid-column:2; grid-row:2; font-size:calc(var(--u) * 2.3); line-height:1.1; margin:0 0 calc(var(--u) * .5); }
+    #one > .nb p { display:block; grid-column:2; grid-row:3; font-size:calc(var(--u) * 1.2); line-height:1.35; margin:0 0 calc(var(--u) * .5); text-wrap:pretty; }
+    #one > .nb ul { display:block; grid-column:2; grid-row:4; margin:0; padding:0; text-align:left; }
+    #one > .nb li { font-size:calc(var(--u) * 1.05); line-height:1.35; margin-bottom:calc(var(--u) * .2); padding-left:calc(var(--u) * 1.9); text-wrap:pretty; }
+    #one > .nb li::before { left:calc(var(--u) * .2); }
+    #one > .nb .go, html[lang] #one > .nb .go { grid-column:1 / -1; grid-row:6; justify-self:center; margin-top:calc(var(--u) * .6); display:inline-block; width:auto; max-width:100%;
+                 font-size:calc(var(--u) * 1.6); padding:.5em 1.3em; white-space:nowrap; text-align:center; }
+    #one > .two > #rot { grid-column:1; grid-row:2; }
+    #one > .two > #rotNews { grid-column:2; grid-row:2; }
+    #one > .two > #rot, #one > .two > #rotNews { padding:calc(var(--u) * 1) calc(var(--u) * 1.2) calc(var(--u) * .6); }
+    #one > .two > #rot .ytp .card .pic .blur { display:block; }
+  }
+  /* Marco 9 Dec ('every screen has the auto fit tool that works'): PHONES upright (under 700 wide) = ONE screen too, no scrolling:
+     compact header, then the Notebook box (title, words, yellow button), the mission box and the free-tools box, one page at a time
+     with Previous / Next. Letters get the biggest size that fits (fitPhone in the script), in EN/FR/ES. */
+  /* 700-860 wide, sideways (phone turned flat, small tablets): the computers' one-page look; the phone's picture order must not apply here */
+  @media (min-width:700px) and (max-width:860px) and (orientation:landscape) {
+    #one > .nb .shot { order:-1; max-width:none; }
+  }
+  @media (min-width:700px) and (max-width:860px) and (orientation:landscape) and (max-height:480px) {
+    #one > .nb { padding:10px 12px; gap:8px; }
+    #one > .nb .go, html[lang] #one > .nb .go { font-size:.85rem; padding:8px 12px; max-width:calc(100% - 6px); }
+  }
+  @media (max-width:699px) and (min-height:520px) {
+    body { display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
+    .hd { flex:none; }
+    .banner { max-height:none; height:auto; }
+    .top { padding:4px 10px 0; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:center; }
+    .brand { gap:0; }
+    .brand h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .logo { width:34px; height:34px; border-width:2px; }
+    .visits { height:34px !important; padding:0 12px !important; }
+    .visits .vl, .visits .vl.est { font-size:.6rem !important; }
+    .visits .odo { font-size:1.05rem !important; }
+    .langs { width:100%; justify-content:center; gap:6px; flex-wrap:nowrap; }
+    .langs button { font-size:.85rem; padding:2px 12px; border-width:2px; }
+    #one { flex:1; min-height:0; max-width:none; width:100%; margin:0; padding:7px 10px 8px; display:flex; flex-direction:column; gap:7px; }
+    #one > .tiles, #one > .yt, #one > .t4, body > footer { display:none; }
+    #one > .two { display:contents; }
+    #one > .nb { order:1; flex:1.05 1 0; min-height:0; margin:0; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; overflow:hidden; border-radius:16px; }
+    #one > .nb > div { display:flex; flex-direction:column; justify-content:center; min-height:0; }
+    #one > .nb .shot, #one > .nb ul, #one > .nb .nbcount { display:none !important; }
+    #one > .nb h2 { font-size:calc(var(--pn, 14px) * 1.7); margin:0 0 .25em; line-height:1.1; }
+    #one > .nb p { font-size:var(--pn, 14px); line-height:1.3; margin:0 0 .5em; text-wrap:pretty; }
+    #one > .nb .go { font-size:calc(var(--pn, 14px) * 1.15); padding:.55em .8em; margin:0; }
+    #one > .two > #rot { order:2; flex:1.2 1 0; min-height:0; margin:0; overflow:hidden; border-width:2px; border-radius:16px; padding:7px 12px 5px; display:flex; flex-direction:column; justify-content:center; }
+    #one > .two > #rotNews { order:3; flex:1 1 0; min-height:0; margin:0; overflow:hidden; border-width:2px; border-radius:16px; padding:7px 12px 5px; display:flex; flex-direction:column; justify-content:center; }
+    #one > .two > .rot .slide.ytp, #one > .two > .rot .slide.pcOnly, #one > .two > .rot .slide.phOnly:not(.spot) { display:none !important; }
+    #one > .two > .rot .slide { min-width:0; font-size:var(--pf, 13px); align-items:center; text-align:center; }
+    #one > .two > .rot .slide h2 { font-size:1.25em; line-height:1.15; margin:0 0 .25em; }
+    #one > .two > .rot .slide p { font-size:1em; line-height:1.3; margin:0 0 .4em; max-width:none; text-wrap:pretty; }
+    #one > .two > .rot .slide p:last-child { margin-bottom:0; }
+    #one > .two > #rot .slide:nth-child(1) p.verse { display:none; }
+    #one > .two > #rot .slide:nth-child(2) p.strong { display:none; }
+    #one > .two > .rot .btn2, #one > .two > .rot .sbtn, #one > .two > .rot .vbtn { font-size:.9em; padding:.3em 1em; }
+    #one > .two > .rot .votd .verse { font-size:1.05em; }
+    #one > .two > .rot .spot .sdate { font-size:.62em; margin-bottom:.3em; }
+    #one > .two > .rot .spot .sic { font-size:1em; }
+    #one > .two > .rot .dots { margin-top:3px; }
+    #one > .two > #rot .dots .arw { height:24px; font-size:12px; padding:0 10px; }
+    #one > .two > #rot .dots .arw [data-t] { font-size:12px; }
+  #one > .two > #rot .dots .gmpill { height:24px; font-size:13px; padding:0 12px; }
+    #one > .two > #rotNews .nextbar { margin-top:3px; }
+    #one > .two > #rotNews .addbar { margin-top:4px; gap:6px; }
+    #one > .two > #rotNews .abtn { font-size:12px; min-height:40px; padding:2px 8px; }
+    #one > .two > #rotNews .nextb { font-size:.82em; padding:1px 12px; }
+    #one > .two > #rotNews h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; } #one > .two > #rotNews .tgrid { gap:.3em; } #one > .two > #rotNews .ti { font-size:.9em; padding:.25em .2em; gap:.1em; } #one > .two > #rotNews .ti .ic { font-size:1.3em; }   /* 21 Dec: phone = no title (room is short), icons with their names as big as fit */
+  }
+  @media (max-width:699px) and (min-height:520px) and (max-height:700px) {   /* 21 Dec: small phones = icon beside its name (less height) */
+    #one > .two > #rotNews .ti { flex-direction:row; justify-content:flex-start; text-align:left; gap:.25em; padding:.2em .25em; border-width:1px; } #one > .two > #rotNews .ti .ic { font-size:1.15em; } #one > .two > #rotNews .tgrid { gap:.2em; }
+  }
+  @media (max-width:699px) and (min-height:520px) {   /* 22 Dec: 10 tools (Ask Eli has its own tile) = 4 rows on a phone, icon beside its name; a last tile alone takes the whole row */
+    #one > .two > #rotNews { padding:4px 8px; } #one > .two > #rotNews .slides, #one > .two > #rotNews .alltools { height:100%; min-height:0; } #one > .two > #rotNews .alltools h2 { margin:0; }
+    #one > .two > #rotNews .tgrid { height:100%; grid-auto-rows:minmax(0,1fr); gap:3px; } #one > .two > #rotNews .ti:last-child:nth-child(3n+1) { grid-column:1 / -1; justify-content:center; }
+    #one > .two > #rotNews .ti { flex-direction:row; justify-content:flex-start; text-align:left; gap:.18em; padding:0 .2em; border-width:1px; line-height:1.05; font-size:clamp(10.4px,min(1.65vh,3.1vw),14px); } #one > .two > #rotNews .ti .ic { font-size:1.35em; }
+  }
+  /* Marco 14 Dec: Contact us pill centred under the visits box, about as wide. Computers: both float on the mountain, the visits box
+     does not move. --cpt = half the box + the gap, --cpw = the box width (measured by contact.js). Banner waits for a new green. */
   .vcol { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
   .vcol .cpill { min-width:var(--cpw, 150px); }
   @media (max-width:699px) and (min-height:520px) { .vcol .cpill { font-size:.95rem; min-height:36px; padding:3px 12px; } }
-  @media (min-width:861px) {
+  @media (min-width:861px), (min-width:700px) and (orientation:landscape) {
     .hd .vcol { display:contents; }
     .hd .cpill { position:absolute; left:10.05%; top:calc(50% + var(--cpt, 40px) * var(--bk, 1)); transform:translateX(-50%) scale(var(--bk, 1)); transform-origin:50% 0; }
   }
-  @media (min-width:861px) and (max-height:520px) {
+  @media (min-width:700px) and (orientation:landscape) and (max-height:520px) {   /* phone turned flat: the box moves up so the pill stays finger size */
     .hd .vcol .visits { top:calc(50% - 17px); }
     .hd .vcol .cpill { top:calc(50% - 17px + var(--cpt, 40px) * var(--bk, 1)); transform:translateX(-50%) scale(.85); min-width:calc(var(--cpw, 280px) * var(--bk, 1) / .85); }
   }
@@ -602,7 +716,7 @@
   <!-- GREEN locked look (Marco 3 Dec): computers = banner 190 px (cut from the bottom), visits floating on the mountain,
        Subscribe + English/Français/Español on the waterfall. Phones + upright tablets keep their own look. -->
   <header class="hd">
-  <div class="bannerwrap"><picture><source media="(min-width:861px)" srcset="banner-nolike.jpg"><img class="banner" src="banner.jpg" alt="Bible Sanctuary Network (BSN)"></picture>
+  <div class="bannerwrap"><picture><img class="banner" src="banner-nolike.jpg" alt="Bible Sanctuary Network (BSN)"></picture>
     <a class="bnlike" href="https://www.youtube.com/@BibleSanctuaryNetwork/videos" target="_blank" rel="noopener" aria-label="Like our videos on YouTube" title="Like our videos on YouTube"></a>
     <a class="bnsub" href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe on YouTube" title="Subscribe on YouTube"></a>
     <a class="bnwords" href="https://www.youtube.com/@BibleSanctuaryNetwork?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe on YouTube" title="Subscribe on YouTube"></a></div>
@@ -630,6 +744,7 @@
     <!-- Marco 1 Dec: rolling visits counter in the empty space of the top row (every visit, no limit) -->
     <div class="vcol">
     <div class="visits" id="visits" hidden><span class="vl" data-t="vtL">Visits since Nov 24, 2026</span><span class="vl est" data-t="vtE" hidden>Estimate since day one</span><span class="odo" id="odo" role="img"></span></div>
+    <!-- Marco 14 Dec: Contact us pill right under the visits box (words, look and pop-up = contact.js) -->
     <button type="button" class="cpill" id="cpill">Contact us</button>
     </div>
     <div class="hdright">
@@ -700,7 +815,7 @@
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLEvjTd978sYw" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></div></div>
           <div class="slide ytp enOnly" aria-hidden="true"><div class="card"><img src="yt-sleep.jpg" alt=""><div class="tx">
           <h3 data-t="slH">Sleep Sounds to Soothe the Soul</h3>
-          <p data-t="slP">Fall asleep in peace: gentle music, a dark screen, no ads.</p>
+          <p data-t="slP">Fall asleep in peace: gentle music, a dark screen.</p>
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLYYS3513Vbig" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></div></div>
           <!-- Marco 8 Dec: 'I approve the 66 whole book audio Bible thumbnails ... put it up as the last section for our YouTube page' -> all 66 in one picture (audio-bible\book_videos\make_tn_wall.py) -->
           <div class="slide ytp enOnly" aria-hidden="true"><div class="card"><img src="yt-audio-bible.jpg" alt="The 66 books of the Bible, Audio Bible: The Whole Book"><div class="tx">
@@ -722,97 +837,28 @@
         <div class="dots"><button type="button" class="arw" data-dir="-1"><span aria-hidden="true">&#9664;</span><span data-t="rotPrev">Previous</span></button><button type="button" aria-pressed="true"></button><button type="button" aria-pressed="false"></button><button type="button" aria-pressed="false"></button><button type="button" class="arw" data-dir="1"><span data-t="rotNext">Next</span><span aria-hidden="true">&#9654;</span></button></div>
       </section>
       <!-- Marco 1 Dec: right box = What's new, rotating like the mission box: tool spotlight + Notebook news (about every 60 s; dots to switch) -->
-      <section class="box mission news rot" id="rotNews" aria-label="BSN news">
+      <section class="box mission news rot" id="rotNews" aria-label="BSN free tools">
+        <!-- Marco 21 Dec 2026: "we don't put add the newest tool or add all tools ... we give everything to everybody right away, and they click on
+             whatever icon they want and it opens it" -> this box = one icon per working tool, one press opens it (no adding step, no Step 1 card) -->
         <div class="slides">
-          <!-- Marco 1 Dec: first slide = the Notebook is the frame, every tool is added onto it -->
-          <!-- Marco 4 Dec (📌 05): 'take them both out' -> computers skip this page (the big left Notebook square already says it); phones keep it -->
-          <div class="slide on spot start phOnly" aria-labelledby="startH">
-            <h2 id="startH"><span class="sic" aria-hidden="true">&#128211;</span><span data-t="startH">Start here: your free Notebook</span></h2>
-            <p class="steps" data-t="startS">1. Open your free Notebook &rarr; 2. Add the free tools you want to it</p>
-            <p data-t="startP">Every tool is added onto your own Notebook.</p>
-            <p><a class="sbtn" id="startGo" data-p="notebook" href="https://bsn-notebook.pages.dev/" data-t="startB">Open your free Notebook</a><span hidden data-t="startD">✓ You already have your free Notebook</span></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spotH" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spotH"><span class="sic" aria-hidden="true">&#128214;</span><span data-t="spotH">Study Guide</span></h2>
-            <p data-t="spotP">Open any chapter and get its Bible words with the study guide, free in your Notebook.</p>
-            <p class="step2" data-t="spotS">Step 2 after your Notebook: add Study Guide</p>
-            <p><a class="sbtn" id="spotGo" data-p="study-guide" href="https://bsn-notebook.pages.dev/study-guide" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <!-- Marco 4 Dec (📌 05) option 3: small gold label 'Free Notebook tool' (spotD) above a short title, no 'New:' -->
-          <!-- Marco 1 Dec: one slide per working tool, in tile order (same layout as the Study Guide slide); button = that tile's link -->
-          <div class="slide spot" aria-labelledby="spot7H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot7H"><span class="sic" aria-hidden="true">❓</span><span data-t="spot7H">Questions</span></h2>
-            <p data-t="spot7P">Go deeper in each chapter with its questions, and write your own answers.</p>
-            <p class="step2" data-t="spot7S">Step 2 after your Notebook: add Questions</p>
-            <p><a class="sbtn" data-p="questions" href="https://bsn-notebook.pages.dev/bsn-study-notes-free.html?view=notes" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot2H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot2H"><span class="sic" aria-hidden="true">🙏</span><span data-t="spot2H">Prayer</span></h2>
-            <p data-t="spot2P">Pray with each chapter’s prayer, then write your own, free in your Notebook.</p>
-            <p class="step2" data-t="spot2S">Step 2 after your Notebook: add Prayer</p>
-            <p><a class="sbtn" data-p="prayer-section" href="https://bsn-notebook.pages.dev/prayer-section" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot3H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot3H"><span class="sic" aria-hidden="true">🔎</span><span data-t="spot3H">Find a Prayer</span></h2>
-            <p data-t="spot3P">Find a prayer for whatever is on your heart today, free in your Notebook.</p>
-            <p class="step2" data-t="spot3S">Step 2 after your Notebook: add Find a Prayer</p>
-            <p><a class="sbtn" data-p="prayer-finder" href="https://bsn-notebook.pages.dev/prayer-finder" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot4H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot4H"><span class="sic" aria-hidden="true">🎬</span><span data-t="spot4H">Videos by Subject</span></h2>
-            <p data-t="spot4P">Find our videos by subject, each with what the Bible says about it.</p>
-            <p class="step2" data-t="spot4S">Step 2 after your Notebook: add Videos by Subject</p>
-            <p><a class="sbtn" data-p="watch-by-subject" href="https://bsn-notebook.pages.dev/watch-by-subject" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot5H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot5H"><span class="sic" aria-hidden="true">🧱</span><span data-t="spot5H">Community Prayer Wall</span></h2>
-            <p data-t="spot5P">Make your own prayer card and share it on our Community Prayer Wall.</p>
-            <p class="step2" data-t="spot5S">Step 2 after your Notebook: add Community Prayer Wall</p>
-            <p><a class="sbtn" data-p="community-prayer-wall" href="https://bsn-notebook.pages.dev/community-prayer-wall" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot6H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot6H"><span class="sic" aria-hidden="true">🤝</span><span data-t="spot6H">Pray for Others</span></h2>
-            <p data-t="spot6P">Lift others up in prayer: pray for the prayer cards people have shared.</p>
-            <p class="step2" data-t="spot6S">Step 2 after your Notebook: add Pray for Others</p>
-            <p><a class="sbtn" data-p="pray-for-others" href="https://bsn-notebook.pages.dev/pray-for-others" data-t="spotB">Add it to your Notebook – always free</a></p>
-          </div>
-          <div class="slide spot" aria-labelledby="spot8H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot8H"><span class="sic" aria-hidden="true">💬</span><span data-t="spot8H">Ask Michael</span></h2>
-            <p data-t="spot8P">Have a question? Search the FAQ or write to Michael, our BSN helper.</p>
-            <p class="step2" data-t="spot8S">Step 2 after your Notebook: ask Michael anything</p>
-            <p><a class="sbtn" data-p="ask-michael" href="https://bsn-notebook.pages.dev/ask-michael" data-t="tgoA">Ask Michael now</a></p>
-          </div>
-          <!-- Marco 3 Dec: right box on computers = one page per tool; Audio Bible page added; Marco 9 Dec: 66 books public -> 'Watch on YouTube' button; phones skip it -->
-          <div class="slide spot pcOnly" aria-labelledby="spot9H" aria-hidden="true">
-            <p class="sdate" data-t="spotD">Free Notebook tool</p>
-            <h2 id="spot9H"><span class="sic" aria-hidden="true">🎧</span><span data-t="tl10">Audio Bible</span></h2>
-            <p data-t="tq10">Listen to the Bible read aloud.</p>
-            <p><a class="sbtn" href="https://www.youtube.com/watch?v=yBhcJMI4BBg&amp;list=PLWiJ_eFvJRs0" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></p>
-          </div>
-          <!-- computers skip this page (the right box shows tools only) -->
-          <div class="slide phOnly" aria-labelledby="newsH" aria-hidden="true">
-            <h2 id="newsH" data-t="newsH">Notebook news</h2>
-            <ul>
-              <li data-t="new1">Our free BSN Notebook is open: the whole Bible in English, French and Spanish.</li>
-              <li data-t="new2">New free tools for your Notebook: Study Guide, Questions, Prayer, Find a Prayer and more.</li>
-              <li data-t="new3">New: see live, at the top of this page, how many people visit us.</li>
-            </ul>
+          <div class="slide on spot alltools" aria-labelledby="allTH">
+            <h2 id="allTH" data-t="allTH">Our free tools</h2>
+            <div class="tgrid">
+              <a class="ti" data-p="study-guide" href="https://bsn-notebook.pages.dev/study-guide"><span class="ic" aria-hidden="true">&#128214;</span><span data-t="tl1">Study Guide</span></a>
+              <a class="ti" data-p="questions" href="https://bsn-notebook.pages.dev/bsn-study-notes-free.html?view=notes"><span class="ic" aria-hidden="true">&#10067;</span><span data-t="tl7">Questions</span></a>
+              <a class="ti" data-p="prayer-section" href="https://bsn-notebook.pages.dev/prayer"><span class="ic" aria-hidden="true">&#128591;</span><span data-t="tl2">Prayer</span></a>
+              <a class="ti" data-p="prayer-finder" href="https://bsn-notebook.pages.dev/prayer-finder"><span class="ic" aria-hidden="true">&#128270;</span><span data-t="tl3">Find a Prayer</span></a>
+              <a class="ti" data-p="watch-by-subject" href="https://bsn-notebook.pages.dev/watch-by-subject"><span class="ic" aria-hidden="true">&#127916;</span><span data-t="tl4">Videos by Subject</span></a>
+              <a class="ti" data-p="pray-for-others" href="https://bsn-notebook.pages.dev/pray-for-others"><span class="ic" aria-hidden="true">&#129309;</span><span data-t="tl6">Community Prayer Wall</span></a>
+              <a class="ti" data-p="ask-michael" href="https://bsn-notebook.pages.dev/ask-michael"><span class="ic" aria-hidden="true">&#128172;</span><span data-t="tl8">Ask Michael</span></a>
+              <a class="ti" href="https://www.youtube.com/watch?v=yBhcJMI4BBg&amp;list=PLWiJ_eFvJRs0" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">&#127911;</span><span data-t="tl10">Audio Bible</span></a>
+            </div>
           </div>
         </div>
-        <div class="nextbar"><button type="button" class="nextb" data-t="nextB">See next free tool &#9654;</button></div>
-        <div class="dots"><button type="button" class="arw" data-dir="-1"><span aria-hidden="true">&#9664;</span><span data-t="rotPrev">Previous</span></button><button type="button" class="arw" data-dir="1"><span data-t="rotNext">Next</span><span aria-hidden="true">&#9654;</span></button></div>
       </section>
     </div>
     <section class="nb" aria-labelledby="nbH">
-      <video class="shot" src="notebook-preview.mp4" poster="notebook-preview.jpg" muted autoplay loop playsinline data-no-big aria-hidden="true"></video>
+      <video class="shot" src="notebook-preview_v2.mp4" poster="notebook-preview.jpg" muted autoplay loop playsinline data-no-big aria-hidden="true"></video>
       <div>
         <h2 id="nbH" data-t="nbH">BSN Notebook</h2>
         <p data-t="nbP">Your own Bible notebook, page by page. Pick any chapter, then write, highlight, save, print and back up your notes.</p>
@@ -839,20 +885,21 @@
       <div class="row">
         <a class="tool" data-p="study-guide" href="https://bsn-notebook.pages.dev/study-guide"><span class="ic" aria-hidden="true">📖</span><span class="tx"><b data-t="tl1">Study Guide</b><small data-t="tq1">Bible words and a study guide.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
         <a class="tool" data-p="questions" href="https://bsn-notebook.pages.dev/bsn-study-notes-free.html?view=notes"><span class="ic" aria-hidden="true">❓</span><span class="tx"><b data-t="tl7">Questions</b><small data-t="tq7">Chapter questions to answer.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
-        <a class="tool" data-p="prayer-section" href="https://bsn-notebook.pages.dev/prayer-section"><span class="ic" aria-hidden="true">🙏</span><span class="tx"><b data-t="tl2">Prayer</b><small data-t="tq2">The chapter’s prayer, and yours.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
+        <a class="tool" data-p="prayer" href="https://bsn-notebook.pages.dev/prayer"><span class="ic" aria-hidden="true">🙏</span><span class="tx"><b data-t="tl2">Prayer</b><small data-t="tq2">Ask, pray, make your video.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
         <a class="tool" data-p="prayer-finder" href="https://bsn-notebook.pages.dev/prayer-finder"><span class="ic" aria-hidden="true">🔎</span><span class="tx"><b data-t="tl3">Find a Prayer</b><small data-t="tq3">Find a prayer for your heart.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
         <a class="tool" data-p="watch-by-subject" href="https://bsn-notebook.pages.dev/watch-by-subject"><span class="ic" aria-hidden="true">🎬</span><span class="tx"><b data-t="tl4">Videos by Subject</b><small data-t="tq4">Videos and what the Bible says.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
-        <a class="tool" data-p="community-prayer-wall" href="https://bsn-notebook.pages.dev/community-prayer-wall"><span class="ic" aria-hidden="true">🧱</span><span class="tx"><b data-t="tl5">Community Prayer Wall</b><small data-t="tq5">Share your own prayer card.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
-        <a class="tool" data-p="pray-for-others" href="https://bsn-notebook.pages.dev/pray-for-others"><span class="ic" aria-hidden="true">🤝</span><span class="tx"><b data-t="tl6">Pray for Others</b><small data-t="tq6">Pray for cards others shared.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
+        <a class="tool" data-p="community-prayer-wall" href="https://bsn-notebook.pages.dev/community-prayer-wall"><span class="ic" aria-hidden="true">🎬</span><span class="tx"><b data-t="tl5">Make my 10-second video</b><small data-t="tq5">Your prayer, with music.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
+        <a class="tool" data-p="pray-for-others" href="https://bsn-notebook.pages.dev/pray-for-others"><span class="ic" aria-hidden="true">🤝</span><span class="tx"><b data-t="tl6">Community Prayer Wall</b><small data-t="tq6">Pray for cards others shared.</small></span><span class="tc" hidden><b></b><span data-t="tcU">people use it</span><span data-t="tc1" hidden>person uses it</span><span data-t="tc0" hidden>Be the first to use it</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
         <a class="tool" data-p="ask-michael" href="https://bsn-notebook.pages.dev/ask-michael"><span class="ic" aria-hidden="true">💬</span><span class="tx"><b data-t="tl8">Ask Michael</b><small data-t="tq8">The FAQ, or write to Michael.</small></span><span class="tc" hidden><b></b><span data-t="aqU">questions asked</span><span data-t="aq1" hidden>question asked</span><span data-t="aq0" hidden>Be the first to ask</span></span><span class="tgo"><span data-t="tgo">Get this free tool</span></span></a>
         <span class="soon"><span class="ic" aria-hidden="true">📅</span><span class="tx"><b data-t="tl9">2 Minute Daily Prayer</b><small data-t="tq9">A short prayer video each day.</small></span><i data-t="soonJ">Jan 1</i></span>
         <!-- Marco 9 Dec: all 66 whole-book Audio Bible videos are public on YouTube -> this tile opens them (no data-p: not a Notebook tool) -->
-        <a class="tool" href="https://www.youtube.com/watch?v=yBhcJMI4BBg&amp;list=PLWiJ_eFvJRs0" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎧</span><span class="tx"><b data-t="tl10">Audio Bible</b><small data-t="tq10">Listen to the Bible read aloud.</small></span><span class="tgo"><span data-t="watch">Watch on YouTube &#9654;</span></span></a>
+        <a class="tool" data-p="audio-bible" href="https://bsn-notebook.pages.dev/audio-bible"><span class="ic" aria-hidden="true">🎧</span><span class="tx"><b data-t="tl10">Audio Bible</b><small data-t="tq10">Listen to the Bible read aloud.</small></span><span class="tgo"><span data-t="watch">Watch on YouTube &#9654;</span></span></a>
         <span class="soon"><span class="ic" aria-hidden="true">✨</span><span class="tx"><b data-t="tl11">New tool</b><small data-t="tq11">Being built for you, free.</small></span><i data-t="soonB">Being built</i></span>
         <span class="soon"><span class="ic" aria-hidden="true">✨</span><span class="tx"><b data-t="tl11">New tool</b><small data-t="tq11">Being built for you, free.</small></span><i data-t="soonB">Being built</i></span>
       </div>
     </section>
 
+    <script src="https://bsn-notebook.pages.dev/bsn-tools.js?v=20261222b"></script><script src="tools-list.js?v=20261222b"></script><!-- 21 Dec 2026: the tools above come from the ONE tool list -->
     <section class="yt" aria-labelledby="ytH">
       <h2 id="ytH" data-t="ytH">On our YouTube channel</h2>
       <div class="line"></div>
@@ -881,7 +928,7 @@
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLEvjTd978sYw" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
         <li class="card"><img src="yt-sleep.jpg" alt=""><div class="tx">
           <h3 data-t="slH">Sleep Sounds to Soothe the Soul</h3>
-          <p data-t="slP">Fall asleep in peace: gentle music, a dark screen, no ads.</p>
+          <p data-t="slP">Fall asleep in peace: gentle music, a dark screen.</p>
           <div class="links"><a href="https://www.youtube.com/playlist?list=PLYYS3513Vbig" target="_blank" rel="noopener" data-t="watch">Watch on YouTube &#9654;</a></div></div></li>
         <li class="card"><img src="yt-audio-bible.jpg" alt="The 66 books of the Bible, Audio Bible: The Whole Book"><div class="tx">
           <h3 data-t="abH">Audio Bible: The Whole Book</h3>
@@ -903,6 +950,8 @@ window.addEventListener('load', function () { if (!location.hash || location.has
 // Visit counter (nothing personal kept: only the day and the number of opens; each browser counts once per 24 hours).
 // v8: on the hidden test site the counts go to the test site's own counter, everywhere else to the Notebook's.
 var CB = /^bsn-notebook-test\.pages\.dev$/.test(location.hostname) ? location.origin + '/' : 'https://bsn-notebook.pages.dev/';
+// Good Morning Shorts button: test site only until Marco's real-site go; then SHORTS_LIVE = true here, in bsn-addons.js and in shorts.html
+(function () { var SHORTS_LIVE = false, b = document.getElementById('gmGo'); if (!b) return; if (SHORTS_LIVE || /^bsn-notebook-test\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) { b.hidden = false; b.href = CB + 'shorts'; } })();
 // hidden test site: the tab title and a red bar say TEST, so it is never mixed up with the real site
 if (CB !== 'https://bsn-notebook.pages.dev/') {
   document.title = 'TEST PAGE - ' + document.title;
@@ -1258,10 +1307,10 @@ window.bsnVisits = (function () {
   var NB = CB, ASK = NB + 'ask-michael', W = {
     en: {},
     fr: {
-      cntUp: 'Ce nombre monte de 1 chaque fois que quelqu’un ouvre son carnet gratuit.', tlH: 'Outils gratuits en plus pour votre carnet', tlS: 'Ajoutez-les à votre carnet d’un clic. Gratuit, comme tout ici.', tq1: 'La Bible et le guide d’étude.', tq7: 'Les questions et vos réponses.', tq2: 'Prière du chapitre, et la vôtre.', tq3: 'Une prière pour votre cœur.', tq4: 'Vidéos et ce que dit la Bible.', tq5: 'Partagez votre carte de prière.', tq6: 'Priez pour les cartes partagées.', tq8: 'La FAQ, ou écrivez à Michael.', tq9: 'Une vidéo de prière par jour.', tq10: 'La Bible lue à voix haute.', tq11: 'En création pour vous, gratuit.',tl1: 'Guide d’étude', tl2: 'Prière', tl3: 'Trouver une prière', tl4: 'Vidéos par sujet', tl5: 'Mur de prière communautaire', tl6: 'Prier pour les autres', tl7: 'Questions', tl8: 'Demander à Michael', tl9: 'Prière quotidienne de 2 minutes', tl10: 'Bible audio', tl11: 'Nouvel outil', soonJ: '1er janv.', soonS: 'Bientôt', soonB: 'En création',
+      cntUp: 'Ce nombre monte de 1 chaque fois que quelqu’un ouvre son carnet gratuit.', tlH: 'Outils gratuits en plus pour votre carnet', tlS: 'Ajoutez-les à votre carnet d’un clic. Gratuit, comme tout ici.', tq1: 'La Bible et le guide d’étude.', tq7: 'Les questions et vos réponses.', tq2: 'Demander, prier, créer sa vidéo.', tq3: 'Une prière pour votre cœur.', tq4: 'Vidéos et ce que dit la Bible.', tq5: 'Votre prière, en musique.', tq6: 'Priez pour les cartes partagées.', tq8: 'La FAQ, ou écrivez à Michael.', tq9: 'Une vidéo de prière par jour.', tq10: 'La Bible lue à voix haute.', tq11: 'En création pour vous, gratuit.',tl1: 'Guide d’étude', tl2: 'Prière', tl3: 'Trouver une prière', tl4: 'Vidéos par sujet', tl5: 'Créer ma vidéo de 10 secondes', tl6: 'Mur de prière communautaire', tl7: 'Questions', tl8: 'Demander à Michael', tl9: 'Prière quotidienne de 2 minutes', tl10: 'Bible audio', tl11: 'Nouvel outil', soonJ: '1er janv.', soonS: 'Bientôt', soonB: 'En création',
       tcU: 'personnes l’utilisent', tc1: 'personne l’utilise', tc0: 'Soyez le premier à l’utiliser',
       tgo: 'Obtenez-le gratuitement', tgoD: '✓ Déjà ajouté', tgoA: 'Demandez à Michael',
-      nextB: 'Voir l’outil gratuit suivant ▶',
+      allTH: 'Nos outils gratuits',
       aqU: 'questions posées', aq1: 'question posée', aq0: 'Soyez le premier à demander',
       startH: 'Commencez ici : votre carnet gratuit', startS: '1. Ouvrez votre carnet gratuit → 2. Ajoutez-y les outils gratuits que vous voulez',
       startP: 'Chaque outil s’ajoute à votre propre carnet.', startB: 'Ouvrir votre carnet gratuit', startD: '✓ Vous avez déjà votre carnet gratuit', spotS: 'Étape 2 après votre carnet : ajoutez le Guide d’étude',
@@ -1269,7 +1318,7 @@ window.bsnVisits = (function () {
       nb1: 'Toute la Bible : Louis Segond 1910, King James et Reina-Valera 1909',
       nb2: 'Vos notes restent sur votre appareil. Pas de compte, pas de connexion.',
       nb3: 'Gratuit, rien à payer, jamais.', go: 'Ouvrir votre carnet biblique personnel gratuit',
-      vtL: 'Visites depuis le 24 nov. 2026', vtE: 'Estimation depuis le 1er jour', ysub: '▶ S’abonner',
+      vtL: 'Visites depuis le 24 nov. 2026', vtE: 'Estimation depuis le 1er jour', ysub: '▶ S’abonner', gmB: 'Bonjour',
       cntA: 'Rejoignez', cnt: 'Personnes utilisent déjà leur carnet personnalisé',
       misH: 'Notre mission',
       misP: 'Amener chacun dans la Parole de Dieu avec une seule application multi-outils gratuite, pour votre usage personnel : lecture de la Bible, notes, études, prières et vidéos, en anglais, en français et en espagnol. Vivante, elle grandit chaque jour, construite avec vous.',
@@ -1280,11 +1329,11 @@ window.bsnVisits = (function () {
       spotD: 'Outil gratuit du carnet', spotH: 'Guide d’étude', spotB: 'Ajoutez-le à votre carnet – toujours gratuit',
       spotP: 'Ouvrez un chapitre et recevez ses paroles de la Bible avec le guide d’étude, gratuit dans votre carnet.',
       spot7H: 'Questions', spot7P: 'Approfondissez chaque chapitre avec ses questions, et écrivez vos réponses.', spot7S: 'Étape 2 après votre carnet : ajoutez les Questions',
-      spot2H: 'Prière', spot2P: 'Priez avec la prière de chaque chapitre, puis écrivez la vôtre, gratuit dans votre carnet.', spot2S: 'Étape 2 après votre carnet : ajoutez la Prière',
+      spot2H: 'Prière', spot2P: 'Demandez une prière, priez pour les autres ou trouvez une prière, gratuit dans votre carnet.', spot2S: 'Étape 2 après votre carnet : ajoutez la Prière',
       spot3H: 'Trouver une prière', spot3P: 'Trouvez une prière pour ce que vous avez sur le cœur aujourd’hui, gratuit dans votre carnet.', spot3S: 'Étape 2 après votre carnet : ajoutez Trouver une prière',
       spot4H: 'Vidéos par sujet', spot4P: 'Trouvez nos vidéos par sujet, chacune avec ce que dit la Bible.', spot4S: 'Étape 2 après votre carnet : ajoutez les Vidéos par sujet',
-      spot5H: 'Mur de prière communautaire', spot5P: 'Créez votre propre carte de prière et partagez-la sur notre mur de prière.', spot5S: 'Étape 2 après votre carnet : ajoutez le Mur de prière communautaire',
-      spot6H: 'Prier pour les autres', spot6P: 'Portez les autres dans la prière : priez pour les cartes de prière partagées.', spot6S: 'Étape 2 après votre carnet : ajoutez Prier pour les autres',
+      spot5H: 'Créer ma vidéo de 10 secondes', spot5P: 'Créez une vidéo de 10 secondes de votre prière, en musique. Gardez-la, ou partagez-la sur le Mur de prière communautaire.', spot5S: 'Étape 2 après votre carnet : ajoutez Créer ma vidéo de 10 secondes',
+      spot6H: 'Mur de prière communautaire', spot6P: 'Portez les autres dans la prière : priez pour les cartes de prière partagées.', spot6S: 'Étape 2 après votre carnet : ajoutez Mur de prière communautaire',
       spot8H: 'Demander à Michael', spot8P: 'Une question ? Cherchez dans la FAQ ou écrivez à Michael, notre assistant BSN.', spot8S: 'Étape 2 après votre carnet : posez vos questions à Michael',
       new1: 'Notre carnet BSN gratuit est ouvert : toute la Bible en anglais, en français et en espagnol.',
       new2: 'Nouveaux outils gratuits pour votre carnet : guide d’étude, questions, prière, trouver une prière et plus encore.',
@@ -1304,15 +1353,15 @@ window.bsnVisits = (function () {
       muP: 'Des heures de musique de louange paisible, sans paroles, sur des lacs, des ruisseaux et des cascades. Pour la prière, l’étude et le repos.',
       spH: 'Musique pour votre esprit',
       spP: 'Des chants originaux créés par l’équipe BSN (en anglais), pour votre moment de calme avec Dieu, sur des paysages paisibles.',
-      slH: 'Sons pour dormir et apaiser l’âme', slP: 'Endormez-vous en paix : musique douce, écran sombre, sans publicité.',
+      slH: 'Sons pour dormir et apaiser l’âme', slP: 'Endormez-vous en paix : musique douce, écran sombre.',
       abH: 'Bible audio : le livre entier', abP: 'Les 66 livres de la Bible King James, chaque livre lu du début à la fin en une vidéo. Sur YouTube maintenant.',
       sub: 'S’abonner sur YouTube', ft: 'Écritures : Louis Segond 1910 et King James Version (domaine public)'
     },
     es: {
-      cntUp: 'Este número sube 1 cada vez que alguien abre su cuaderno gratis.', tlH: 'Herramientas extra gratis para tu cuaderno', tlS: 'Añádelas a tu cuaderno con un clic. Gratis, como todo aquí.', tq1: 'La Biblia y la guía de estudio.', tq7: 'Las preguntas y tus respuestas.', tq2: 'Oración del capítulo, y la tuya.', tq3: 'Una oración para tu corazón.', tq4: 'Videos y lo que dice la Biblia.', tq5: 'Comparte tu tarjeta de oración.', tq6: 'Ora por las tarjetas de otros.', tq8: 'Lee las FAQ o escribe a Michael.', tq9: 'Un video de oración cada día.', tq10: 'La Biblia leída en voz alta.', tq11: 'En creación para ti, gratis.',tl1: 'Guía de estudio', tl2: 'Oración', tl3: 'Buscar una oración', tl4: 'Videos por tema', tl5: 'Muro de Oración Comunitario', tl6: 'Orar por otros', tl7: 'Preguntas', tl8: 'Preguntar a Michael', tl9: 'Oración diaria de 2 minutos', tl10: 'Biblia en audio', tl11: 'Nueva herramienta', soonJ: '1 de enero', soonS: 'Pronto', soonB: 'En creación',
+      cntUp: 'Este número sube 1 cada vez que alguien abre su cuaderno gratis.', tlH: 'Herramientas extra gratis para tu cuaderno', tlS: 'Añádelas a tu cuaderno con un clic. Gratis, como todo aquí.', tq1: 'La Biblia y la guía de estudio.', tq7: 'Las preguntas y tus respuestas.', tq2: 'Pedir, orar, crear tu video.', tq3: 'Una oración para tu corazón.', tq4: 'Videos y lo que dice la Biblia.', tq5: 'Tu oración, con música.', tq6: 'Ora por las tarjetas de otros.', tq8: 'Lee las FAQ o escribe a Michael.', tq9: 'Un video de oración cada día.', tq10: 'La Biblia leída en voz alta.', tq11: 'En creación para ti, gratis.',tl1: 'Guía de estudio', tl2: 'Oración', tl3: 'Buscar una oración', tl4: 'Videos por tema', tl5: 'Crear mi video de 10 segundos', tl6: 'Muro de oración comunitario', tl7: 'Preguntas', tl8: 'Preguntar a Michael', tl9: 'Oración diaria de 2 minutos', tl10: 'Biblia en audio', tl11: 'Nueva herramienta', soonJ: '1 de enero', soonS: 'Pronto', soonB: 'En creación',
       tcU: 'personas la usan', tc1: 'persona la usa', tc0: '¡Sé el primero en usarla!',
       tgo: 'Consíguela gratis', tgoD: '✓ Ya añadida', tgoA: 'Pregunta a Michael',
-      nextB: 'Ver la siguiente herramienta gratis ▶',
+      allTH: 'Nuestras herramientas gratis',
       aqU: 'preguntas recibidas', aq1: 'pregunta recibida', aq0: '¡Sé el primero en preguntar!',
       startH: 'Empieza aquí: tu cuaderno gratis', startS: '1. Abre tu cuaderno gratis → 2. Añádele las herramientas gratis que quieras',
       startP: 'Cada herramienta se añade a tu propio cuaderno.', startB: 'Abrir tu cuaderno gratis', startD: '✓ Ya tienes tu cuaderno gratis', spotS: 'Paso 2 después de tu cuaderno: añade la Guía de estudio',
@@ -1320,7 +1369,7 @@ window.bsnVisits = (function () {
       nb1: 'Toda la Biblia: Reina-Valera 1909, King James y Louis Segond 1910',
       nb2: 'Tus notas se quedan en tu dispositivo. Sin cuenta, sin iniciar sesión.',
       nb3: 'Gratis, nada que pagar, nunca.', go: 'Abrir tu cuaderno bíblico personal gratis',
-      vtL: 'Visitas desde el 24 nov. 2026', vtE: 'Estimación desde el día uno', ysub: '▶ Suscribirse',
+      vtL: 'Visitas desde el 24 nov. 2026', vtE: 'Estimación desde el día uno', ysub: '▶ Suscribirse', gmB: 'Buenos días',
       cntA: 'Únete a', cnt: 'Personas ya usan su cuaderno personalizado',
       misH: 'Nuestra misión',
       misP: 'Llevar a todos a la Palabra de Dios con una sola aplicación gratis de muchas herramientas, para tu uso personal: lectura de la Biblia, notas, estudios, oraciones y videos, en inglés, francés y español. Viva, crece cada día y la construimos contigo.',
@@ -1331,11 +1380,11 @@ window.bsnVisits = (function () {
       spotD: 'Herramienta gratis del cuaderno', spotH: 'Guía de estudio', spotB: 'Añádela a tu cuaderno – siempre gratis',
       spotP: 'Abre un capítulo y recibe sus palabras de la Biblia con la guía de estudio, gratis en tu cuaderno.',
       spot7H: 'Preguntas', spot7P: 'Profundiza en cada capítulo con sus preguntas y escribe tus propias respuestas.', spot7S: 'Paso 2 después de tu cuaderno: añade las Preguntas',
-      spot2H: 'Oración', spot2P: 'Ora con la oración de cada capítulo y luego escribe la tuya, gratis en tu cuaderno.', spot2S: 'Paso 2 después de tu cuaderno: añade la Oración',
+      spot2H: 'Oración', spot2P: 'Pide oración, ora por otros o busca una oración, gratis en tu cuaderno.', spot2S: 'Paso 2 después de tu cuaderno: añade la Oración',
       spot3H: 'Buscar una oración', spot3P: 'Encuentra una oración para lo que llevas hoy en el corazón, gratis en tu cuaderno.', spot3S: 'Paso 2 después de tu cuaderno: añade Buscar una oración',
       spot4H: 'Videos por tema', spot4P: 'Encuentra nuestros videos por tema, cada uno con lo que dice la Biblia.', spot4S: 'Paso 2 después de tu cuaderno: añade los Videos por tema',
-      spot5H: 'Muro de Oración Comunitario', spot5P: 'Crea tu propia tarjeta de oración y compártela en nuestro muro de oración.', spot5S: 'Paso 2 después de tu cuaderno: añade el Muro de Oración Comunitario',
-      spot6H: 'Orar por otros', spot6P: 'Lleva a otros en oración: ora por las tarjetas de oración que compartieron.', spot6S: 'Paso 2 después de tu cuaderno: añade Orar por otros',
+      spot5H: 'Crear mi video de 10 segundos', spot5P: 'Crea un video de 10 segundos de tu oración, con música. Guárdalo, o compártelo en el Muro de oración comunitario.', spot5S: 'Paso 2 después de tu cuaderno: añade Crear mi video de 10 segundos',
+      spot6H: 'Muro de oración comunitario', spot6P: 'Lleva a otros en oración: ora por las tarjetas de oración que compartieron.', spot6S: 'Paso 2 después de tu cuaderno: añade Muro de oración comunitario',
       spot8H: 'Preguntar a Michael', spot8P: '¿Tienes una pregunta? Busca en las preguntas frecuentes o escríbele a Michael.', spot8S: 'Paso 2 después de tu cuaderno: pregúntale a Michael lo que quieras',
       new1: 'Nuestro cuaderno BSN gratis está abierto: toda la Biblia en inglés, francés y español.',
       new2: 'Nuevas herramientas gratis para tu cuaderno: guía de estudio, preguntas, oración, buscar una oración y más.',
@@ -1355,7 +1404,7 @@ window.bsnVisits = (function () {
       muP: 'Horas de música de adoración tranquila, sin palabras, sobre lagos, arroyos y cascadas. Para la oración, el estudio y el descanso.',
       spH: 'Música para tu espíritu',
       spP: 'Canciones originales creadas por el equipo de BSN (en inglés), para tu tiempo a solas con Dios, sobre paisajes tranquilos.',
-      slH: 'Sonidos para dormir y calmar el alma', slP: 'Duérmete en paz: música suave, pantalla oscura, sin anuncios.',
+      slH: 'Sonidos para dormir y calmar el alma', slP: 'Duérmete en paz: música suave, pantalla oscura.',
       abH: 'Biblia en audio: el libro completo', abP: 'Los 66 libros de la Biblia King James, cada libro leído de principio a fin en un video. Ya en YouTube.',
       sub: 'Suscribirse en YouTube', ft: 'Escrituras: Reina-Valera 1909 y King James Version (dominio público)'
     }
@@ -1380,7 +1429,7 @@ window.bsnVisits = (function () {
     // v6: each free tool opens in the same language too
     [].forEach.call(document.querySelectorAll('.tools a.tool[data-p]'), function (a) { a.href = NB + a.getAttribute('data-p') + (chosen ? '?lang=' + L : ''); });
     // Marco 1 Dec: each What's new "Add it to your Notebook" button = the very same address as its own tool tile (data-p)
-    [].forEach.call(document.querySelectorAll('.news .sbtn[data-p]'), function (sb) {
+    [].forEach.call(document.querySelectorAll('.news .sbtn[data-p], .news a.ti[data-p]'), function (sb) {
       var st = document.querySelector('.tools a.tool[data-p="' + sb.getAttribute('data-p') + '"]');
       if (st) sb.href = st.href;
     });
@@ -1477,11 +1526,11 @@ window.bsnVisits = (function () {
     }
     // Marco 3 Dec: on computers the mission box shows mission + goal together, so the goal page is skipped in the turns
     // Marco 3 Dec: computers' right box = tools only (pcOnly = Audio Bible page, phOnly = Notebook news page of the phone's What's new box)
-    function hideK(n) { var pc = window.matchMedia('(min-width:861px)').matches, c = s[n].classList;
+    function hideK(n) { var pc = window.matchMedia(BSN_ONE).matches, ph = window.matchMedia(BSN_PH).matches, c = s[n].classList;
       var lg = document.documentElement.lang;
-      return (c.contains('enOnly') && lg !== 'en') || (c.contains('frOnly') && lg !== 'fr') || (c.contains('esOnly') && lg !== 'es') || c.contains('nvNone') || (pc && c.contains('phOnly')) || (!pc && c.contains('pcOnly')); }
+      return (c.contains('enOnly') && lg !== 'en') || (c.contains('frOnly') && lg !== 'fr') || (c.contains('esOnly') && lg !== 'es') || c.contains('nvNone') || (pc && c.contains('phOnly')) || (!pc && c.contains('pcOnly')) || (ph && (c.contains('ytp') || (c.contains('phOnly') && !c.contains('spot')))); }
     function skipEn(n, dir) { var c = 0; while (c++ < s.length && hideK(n)) n = (n + dir + s.length) % s.length; return n; }
-    function nextK() { var n = (i + 1) % s.length; if (box.id === 'rot' && n === 1 && window.matchMedia('(min-width:861px)').matches) n = 2 % s.length; return skipEn(n, 1); }
+    function nextK() { var n = (i + 1) % s.length; if (box.id === 'rot' && n === 1 && window.matchMedia(BSN_ONE).matches) n = 2 % s.length; return skipEn(n, 1); }
     // Marco 3 Dec: people look quickly (curious ones stay 2-3 min) -> middle box turns every 15 s; What's new box stays 60 s
     // Marco 3 Dec: the computers' right tools box turns like the middle box (15 s); phones' What's new box stays 60 s
     // Marco 4 Dec: 'don't put the automatic switching when I'm looking at the squares' -> ?still=1 (review zoom view only) = no turns, Previous / Next only
@@ -1490,10 +1539,10 @@ window.bsnVisits = (function () {
     var touchT = 0;
     box.addEventListener('touchstart', function () { touchT = Date.now(); }, { passive: true });
     function held() { return box.matches(':hover') || !!box.querySelector(':focus-visible') || Date.now() - touchT < 30000; }
-    function start() { clearInterval(t); if (/[?&]still=1\b/.test(location.search)) return; t = setInterval(function () { if (!held()) go(nextK()); }, box.id === 'rot' || window.matchMedia('(min-width:861px)').matches ? 15000 : 60000); }
+    function start() { clearInterval(t); if (/[?&]still=1\b/.test(location.search)) return; t = setInterval(function () { if (!held()) go(nextK()); }, box.id === 'rot' || window.matchMedia(BSN_ONE).matches ? 15000 : 60000); }
     [].forEach.call(d, function (b, k) { b.addEventListener('click', function () { go(k); start(); }); });
     // Marco 3 Dec: 'I would put arrows instead of dots at the bottom' -> back / next arrows (skip the goal page on computers, like the turns)
-    function prevK() { var n = (i - 1 + s.length) % s.length; if (box.id === 'rot' && n === 1 && window.matchMedia('(min-width:861px)').matches) n = 0; return skipEn(n, -1); }
+    function prevK() { var n = (i - 1 + s.length) % s.length; if (box.id === 'rot' && n === 1 && window.matchMedia(BSN_ONE).matches) n = 0; return skipEn(n, -1); }
     [].forEach.call(box.querySelectorAll('.dots .arw'), function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-dir') === '1' ? nextK() : prevK()); start(); }); });
     // Marco 1 Dec: What's new box = one 'See next tool' button instead of dots; loops back to Start here after the last
     var nx = box.querySelector('.nextb');
@@ -1505,7 +1554,7 @@ window.bsnVisits = (function () {
     var tm = /[#&]tool=(\d+)/.exec(location.hash); if (tm && box.id === 'rotNews') h0 = skipEn(Math.min(+tm[1], s.length - 1), 1);
     go(skipEn(h0, 1)); start();   // 4 Dec: the first page may be skipped (computers skip Start here)
   });
-  window.bsnRot = function () { if (window.bsnNewest) window.bsnNewest(); if (window.bsnFitGo) window.bsnFitGo(); redraw.forEach(function (f) { f(); }); if (window.bsnFitRot) window.bsnFitRot(); if (window.bsnFitTools) window.bsnFitTools(); };   // language change: dot labels follow
+  window.bsnRot = function () { if (window.bsnNewest) window.bsnNewest(); if (window.bsnFitGo) window.bsnFitGo(); redraw.forEach(function (f) { f(); }); if (window.bsnFitRot) window.bsnFitRot(); if (window.bsnFitTools) window.bsnFitTools(); if (window.bsnFitPhone) window.bsnFitPhone(); };   // language change: dot labels follow
 })();
 (function () {
   // Marco 3 Dec 'yes, fix it': on a laptop the yellow Notebook button was wider than its box -> letters shrink until it fits (one line kept)
@@ -1513,7 +1562,7 @@ window.bsnVisits = (function () {
   if (!g) return;
   function fitGo() {
     g.style.fontSize = '';
-    if (!window.matchMedia('(min-width:861px)').matches) return;
+    if (!window.matchMedia(BSN_ONE).matches) return;
     var nb = g.closest('.nb'), cs = getComputedStyle(nb), fs = parseFloat(getComputedStyle(g).fontSize), n = 0;
     var room = nb.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);   // the box's inside width (the button's own div grows with it)
     while (g.offsetWidth > room && fs > 12 && n++ < 60) { fs -= 0.5; g.style.fontSize = fs + 'px'; }
@@ -1537,12 +1586,12 @@ window.bsnVisits = (function () {
   // Marco 3 Dec: 'remake the little video so it fits inside our new shape' -> computers get the 3:4 loop of the WHOLE Notebook
   // (EN -> FR -> ES, nothing cut); phones keep the square loop
   (function () {
-    var v = document.querySelector('#one > .nb .shot'), mq = window.matchMedia('(min-width:861px)');
+    var v = document.querySelector('#one > .nb .shot'), mq = window.matchMedia(BSN_ONE);
     if (!v) return;
     function pick() {
       var tall = mq.matches, want = tall ? 'notebook-preview-tall' : 'notebook-preview';
-      if (v.getAttribute('src') === want + '.mp4') return;
-      v.poster = want + '.jpg'; v.src = want + '.mp4'; v.play && v.play().catch(function () {});
+      if (v.getAttribute('src') === want + '_v2.mp4') return;   // _v2 (9 Dec): same loop, the letter flashing at every keyframe taken out
+      v.poster = want + '.jpg'; v.src = want + '_v2.mp4'; v.play && v.play().catch(function () {});
     }
     pick(); if (mq.addEventListener) mq.addEventListener('change', pick);
   })();
@@ -1562,28 +1611,48 @@ window.bsnVisits = (function () {
   // Marco 4 Dec: the words under each middle-box picture get the biggest size that still fits (computers only)
   var fitT = 0;
   function fitYt() { clearTimeout(fitT); fitT = setTimeout(function () {
-    var big = window.matchMedia('(min-width:861px)').matches;
+    var big = window.matchMedia(BSN_ONE).matches;
     [].forEach.call(document.querySelectorAll('#rot .ytp .card .tx'), function (tx) {
+      tx.style.flex = '';
       if (!big) { tx.style.removeProperty('--ft'); return; }
       var fits = function (k) { tx.style.setProperty('--ft', k); tx.style.justifyContent = 'flex-start';
         var ok = tx.scrollHeight <= tx.clientHeight + 1 && tx.scrollWidth <= tx.clientWidth + 1; tx.style.justifyContent = ''; return ok; };
       if (!tx.clientHeight) return;
-      var lo = 0.8, hi = 2.4;
-      if (!fits(lo)) { tx.style.setProperty('--ft', lo); return; }
+      var lo = tx.closest('.card').clientHeight < 420 ? 0.65 : 0.8, hi = 2.4;
+      if (!fits(lo)) { tx.style.setProperty('--ft', lo); tx.style.flex = '1 0 auto';
+        var cd = tx.closest('.card'), q = lo; while (q > .5 && tx.getBoundingClientRect().bottom > cd.getBoundingClientRect().bottom + .5) { q -= .03; tx.style.setProperty('--ft', q.toFixed(2)); } return; }   // 16 Dec: short box = the picture gets smaller, the words are never cut
       for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
       tx.style.setProperty('--ft', (lo * 0.97).toFixed(3));
     });
   }, 60); }
+  window.bsnFitYt = fitYt;
   window.addEventListener('resize', fitYt);
   if (window.MutationObserver) new MutationObserver(fitYt).observe(document.getElementById('rot'), { childList:true, characterData:true, subtree:true });   // language change = new words
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitYt);
+  // 21 Dec 2026: the static file shows first; then the live answer (worker /newest-video, YouTube's public feed, 1 h cache) replaces
+  // each language it has a good video for, so a new upload shows with no deploy. Live fails = the static box stays, no error.
+  var stat = null, live = null;
+  function mix() {
+    var m = {}, k;
+    for (k in stat || {}) m[k] = stat[k];
+    for (k in live || {}) {
+      var v = live[k];
+      if (k.charAt(0) === '_' || !v || !/^[\w-]{11}$/.test(v.id || '') || typeof v.title !== 'string' || !v.title ||
+          !/^https:\/\/www\.youtube\.com\/watch\?v=/.test(v.url || '') || !/^https:\/\//.test(v.img || '')) continue;
+      if (!(m[k] && m[k].id === v.id)) m[k] = v;   // same video as the static file = keep its own picture (no reload)
+    }
+    data = m; draw();
+  }
   fetch('newest-video.json?t=' + Date.now()).then(function (r) { return r.json(); })
-    .then(function (j) { data = j; draw(); }).catch(function () {});
+    .then(function (j) { stat = j; mix(); }).catch(function () {});
+  var NVL = /\.pages\.dev$/.test(location.hostname) ? '/newest-video' : 'https://bsn-notebook.pages.dev/newest-video';
+  fetch(NVL).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (j) { if (j && typeof j === 'object') { live = j; mix(); } }).catch(function () {});
 })();
 (function () {
   // Marco 3 Dec: 'letters the biggest possible, fill the middle box completely, higher and lower' (computers only).
   // Each page gets the biggest letter size that still fits the box: page 1 = mission + goal (--fa), page 2 = Verse of the day (--fb).
-  var box = document.getElementById('rot'), mq = window.matchMedia('(min-width:861px)');
+  var box = document.getElementById('rot'), mq = window.matchMedia(BSN_ONE);
   if (!box) return;
   var s = box.querySelectorAll('.slide'), dots = box.querySelector('.dots'), slides = box.querySelector('.slides');
   function contentH(el) {   // height of the words inside one slide (not the stretched slide itself)
@@ -1593,7 +1662,7 @@ window.bsnVisits = (function () {
   }
   function wide(el) { return el.scrollWidth > el.clientWidth + 1; }
   function fitOne(name, test) {
-    var lo = 10, hi = 90;
+    var lo = 5, hi = 90;
     for (var n = 0; n < 14; n++) {
       var mid = (lo + hi) / 2;
       box.style.setProperty(name, mid + 'px');
@@ -1604,7 +1673,7 @@ window.bsnVisits = (function () {
   function fit() {
     if (!mq.matches) { box.style.removeProperty('--fa'); box.style.removeProperty('--fb'); return; }
     var cs = getComputedStyle(box), dm = dots ? parseFloat(getComputedStyle(dots).marginTop) || 0 : 0;
-    var H = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (dots ? dots.offsetHeight + dm : 0)) * 0.98;
+    var H = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (dots && dots.offsetHeight ? dots.offsetHeight + dm : 0) - (function (b) { if (!b || !b.offsetHeight) return 0; var c = getComputedStyle(b); return b.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom); })(document.getElementById('lwGo'))) * 0.98;   // 16 Dec: the yellow Listen and Watch button takes its own room
     if (H <= 0) return;
     // each page checks only its own words (a too-wide verse from the last language must not hold the mission page small)
     if (s[2]) fitOne('--fb', function () { return contentH(s[2]) <= H && !wide(s[2]); });
@@ -1614,7 +1683,7 @@ window.bsnVisits = (function () {
     // Marco 4 Dec: a title too wide for one line gets smaller letters (only that title), never a lonely last word
     hs.forEach(function (h) { var r = h.clientWidth / h.scrollWidth; if (r < 1) h.style.fontSize = (1.45 * r * 0.97).toFixed(3) + 'em'; });
   }
-  window.bsnFitRot = fit;
+  window.bsnFitRot = function () { fit(); if (window.bsnFitYt) window.bsnFitYt(); };
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('load', fit);
@@ -1622,23 +1691,23 @@ window.bsnVisits = (function () {
 })();
 (function () {
   // Marco 3 Dec: right tools box (computers) = ONE letter size for every tool page, the biggest that fits the box on all of them (--fc)
-  var box = document.getElementById('rotNews'), mq = window.matchMedia('(min-width:861px)');
+  var box = document.getElementById('rotNews'), mq = window.matchMedia(BSN_ONE);
   if (!box) return;
   var s = [].filter.call(box.querySelectorAll('.slide'), function (el) { return !el.classList.contains('phOnly'); }), dots = box.querySelector('.dots');
   function contentH(el) {
-    var k = [].filter.call(el.children, function (c) { return c.getClientRects().length; });
+    var k = [].filter.call(el.children, function (c) { return c.getClientRects().length && getComputedStyle(c).position !== 'absolute'; });
     if (!k.length) return 0;
     return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top;
   }
-  function wide(el) { return el.scrollWidth > el.clientWidth + 1; }
+  function wide(el) { return el.scrollWidth > el.clientWidth + 1 || [].some.call(el.querySelectorAll('.ti'), function (x) { return x.scrollWidth > x.clientWidth + 1; }); }   // 21 Dec: a tool icon name never cut inside a word
   function fit() {
     if (!mq.matches) { box.style.removeProperty('--fc'); return; }
-    var cs = getComputedStyle(box), dm = dots ? parseFloat(getComputedStyle(dots).marginTop) || 0 : 0;
-    var H = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (dots ? dots.offsetHeight + dm : 0)) * 0.9;
+    var cs = getComputedStyle(box), dm = dots ? parseFloat(getComputedStyle(dots).marginTop) || 0 : 0, ab = box.querySelector('.addbar');
+    var H = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (dots ? dots.offsetHeight + dm : 0) - (ab ? ab.offsetHeight + (parseFloat(getComputedStyle(ab).marginTop) || 0) : 0)) * 0.9;
     if (H <= 0) return;
     var ts = box.querySelectorAll('h2, .spot .sdate');
     [].forEach.call(ts, function (t) { t.style.fontSize = ''; });
-    var lo = 10, hi = 60;
+    var lo = 5, hi = 60;
     for (var n = 0; n < 14; n++) {
       var mid = (lo + hi) / 2;
       box.style.setProperty('--fc', mid + 'px');
@@ -1648,7 +1717,7 @@ window.bsnVisits = (function () {
     box.style.setProperty('--fc', Math.floor(lo * 10) / 10 + 'px');
     // Marco 4 Dec: a tool label or title too wide for one line gets smaller letters (only that one), never a lonely last word
     [].forEach.call(ts, function (t) {
-      if (!t.clientWidth || t.scrollWidth <= t.clientWidth + 1) return;
+      for (var z = 0; z < 4 && t.clientWidth && t.scrollWidth > t.clientWidth; z++)
       t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * t.clientWidth / t.scrollWidth * 0.97).toFixed(2) + 'px';
     });
   }
@@ -1682,6 +1751,45 @@ window.bsnVisits = (function () {
     .observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 </script>
-<script src="contact.js?v=20261214b" data-mic="bsn-mic.js?v=20261214" data-check="prayer-checker.js"></script>
+<script>
+// Marco 9 Dec: phones upright = one screen, no scrolling. Letters get the biggest size that still fits each box (--pn Notebook box,
+// --pf mission box and tools box, which keep turning page by page). Runs after load, fonts, a resize and every language change.
+(function () {
+  var mq = window.matchMedia(BSN_PH);
+  function contentH(el) {
+    var k = [].filter.call(el.children, function (c) { return c.getClientRects().length && getComputedStyle(c).position !== 'absolute'; });
+    if (!k.length) return 0;
+    return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top;
+  }
+  function wide(el) { return el.scrollWidth > el.clientWidth + 1 || [].some.call(el.querySelectorAll('.ti'), function (x) { return x.scrollWidth > x.clientWidth + 1; }); }   // 21 Dec: a tool icon name never cut inside a word
+  function bisect(box, prop, lo, hi, ok) {
+    for (var n = 0; n < 12; n++) { var mid = (lo + hi) / 2; box.style.setProperty(prop, mid + 'px'); if (ok(mid)) lo = mid; else hi = mid; }
+    box.style.setProperty(prop, (Math.floor(lo * 10) / 10) + 'px');
+  }
+  function fit() {
+    var nb = document.querySelector('#one > .nb'), rot = document.getElementById('rot'), news = document.getElementById('rotNews');
+    if (!nb || !rot || !news) return;
+    if (!mq.matches) { nb.style.removeProperty('--pn'); rot.style.removeProperty('--pf'); news.style.removeProperty('--pf'); return; }
+    var go = document.getElementById('go');
+    bisect(nb, '--pn', 8, 26, function () { return nb.scrollHeight <= nb.clientHeight + 1 && !wide(nb) && (!go || go.scrollWidth <= go.clientWidth + 1); });
+    [rot, news].forEach(function (box) {
+      var slides = [].filter.call(box.querySelectorAll('.slide'), function (s) { return !/\b(ytp|nvid|pcOnly)\b/.test(s.className) && !(/\benOnly\b/.test(s.className)); });
+      var cs = getComputedStyle(box), dots = box.querySelector('.dots'), nx = box.querySelector('.nextbar'), ab = box.querySelector('.addbar');
+      var chrome = (ab ? ab.offsetHeight + 4 : 0) + (dots && getComputedStyle(dots).display !== 'none' ? dots.offsetHeight + 3 : 0) + (nx && getComputedStyle(nx).display !== 'none' ? nx.offsetHeight + 3 : 0) + (box === rot ? (function (b) { if (!b || !b.offsetHeight) return 0; var c = getComputedStyle(b); return b.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom); })(document.getElementById('lwGo')) : 0);
+      var H = (box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - chrome) * 0.97;
+      if (H <= 0) return;
+      bisect(box, '--pf', 7, 24, function () { return slides.every(function (s) { return contentH(s) <= H && !wide(s); }); });
+    });
+  }
+  window.bsnFitPhone = fit;
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit, 600); setTimeout(fit, 2000);
+  if (window.MutationObserver) { var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(fit, 80); }).observe(document.getElementById('one'), { childList: true, characterData: true, subtree: true }); }
+})();
+</script>
+<!-- Contact us pop-up (same intake as Ask Michael) -->
+<script src="contact.js?v=20261222" data-mic="bsn-mic.js?v=20261214" data-check="prayer-checker.js"></script>
+<script src="listen.js?v=20261222"></script>
 </body>
 </html>
